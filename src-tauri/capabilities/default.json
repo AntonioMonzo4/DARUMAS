@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "DARUMA default capabilities",
+  "windows": ["main"],
+  "permissions": ["core:default", "notification:default"]
+}
