@@ -15,9 +15,19 @@ dist-ssr
 
 # Tauri / Rust
 src-tauri/target
-src-tauri/gen
 Cargo.lock
 build-icon.png
+
+# Android generated project: versionar las fuentes, ignorar artefactos de build
+src-tauri/gen/android/.gradle
+src-tauri/gen/android/build
+src-tauri/gen/android/app/build
+src-tauri/gen/android/local.properties
+src-tauri/gen/android/keystore.properties
+src-tauri/gen/android/.idea
+src-tauri/gen/android/captures
+src-tauri/gen/android/*.iml
+src-tauri/gen/android/app/*.iml
 
 # Android signing — NEVER commit the keystore
 *.keystore

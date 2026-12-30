@@ -1,0 +1,36 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">"DARUMA"</string>
+    <string name="main_activity_title">"DARUMA"</string>
+
+    <string name="daruma_widget_small_name">DARUMA · Mi deseo</string>
+    <string name="daruma_widget_medium_name">DARUMA · Mis metas</string>
+    <string name="daruma_widget_small_description">Tu meta reciente, con su daruma y sus ojos de progreso.</string>
+    <string name="daruma_widget_medium_description">Tu deseo, sus subtareas y todas tus metas de un vistazo.</string>
+    <string name="daruma_widget_image_description">Daruma rojo de la fortuna</string>
+    <string name="daruma_widget_heading">DARUMA</string>
+    <string name="daruma_completed_heading">DESEO CUMPLIDO</string>
+    <string name="daruma_default_kanji">福</string>
+    <string name="daruma_empty_title">¡Crea tu primera meta!</string>
+    <string name="daruma_empty_progress">Toca para comenzar</string>
+    <string name="daruma_invalid_title">No pude leer tus metas</string>
+    <string name="daruma_invalid_progress">Abre DARUMA</string>
+    <!-- Es un contador de ojos, no una fracción: se conserva la lectura 1/2 ojos. -->
+    <string name="daruma_eyes_active" tools:ignore="TypographyFractions">1/2 ojos</string>
+    <string name="daruma_eyes_completed">2/2 ojos</string>
+    <string name="daruma_goal_counts">%1$s · %2$s</string>
+    <string name="daruma_zero_counts">0 activas · 0 cumplidas</string>
+    <string name="daruma_open_app">Toca para abrir DARUMA.</string>
+    <string name="daruma_widget_accessibility">%1$s. %2$s. Toca para abrir DARUMA.</string>
+    <plurals name="daruma_subtask_progress">
+        <item quantity="one">%1$d/%2$d subtarea</item>
+        <item quantity="other">%1$d/%2$d subtareas</item>
+    </plurals>
+    <plurals name="daruma_active_goals">
+        <item quantity="one">%d activa</item>
+        <item quantity="other">%d activas</item>
+    </plurals>
+    <plurals name="daruma_completed_goals">
+        <item quantity="one">%d cumplida</item>
+        <item quantity="other">%d cumplidas</item>
+    </plurals>
+</resources>

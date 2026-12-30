@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Paleta de templo y papel washi para los widgets. -->
+    <color name="daruma_vermilion">#B32415</color>
+    <color name="daruma_red">#E23127</color>
+    <color name="daruma_gold">#D9A83C</color>
+    <color name="daruma_washi">#F6ECD9</color>
+    <color name="daruma_ink">#1B1512</color>
+    <color name="daruma_sakura">#F2B8C6</color>
+    <color name="daruma_ink_muted">#6E5A48</color>
+    <color name="daruma_track">#E8D8BC</color>
+</resources>

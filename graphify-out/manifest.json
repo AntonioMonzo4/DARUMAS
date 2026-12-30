@@ -67,15 +67,15 @@
     "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1798535628.6194153,
-    "seen": 1798540545.9657216,
-    "ast_hash": "e6465479b6603dc628fa6edef07acea8",
+    "mtime": 1798630738.974249,
+    "seen": 1798631226.219572,
+    "ast_hash": "a79d5412bacd6e6d5b59b2aa076ac52c",
     "semantic_hash": ""
   },
   "src/components/AddGoalForm.tsx": {
-    "mtime": 1798535412.743486,
-    "seen": 1798540545.965723,
-    "ast_hash": "95424cdac7e358827be205c31a9cf55d",
+    "mtime": 1798630595.656731,
+    "seen": 1798631226.2195735,
+    "ast_hash": "6892c5350a70dacb60a9e17916f2e677",
     "semantic_hash": ""
   },
   "src/components/Confetti.tsx": {
@@ -85,21 +85,21 @@
     "semantic_hash": "1592c0ea5f76c89d66fb20e0918abbaa"
   },
   "src/components/Daruma.tsx": {
-    "mtime": 1798624958.6948187,
-    "seen": 1798625389.831412,
-    "ast_hash": "7293afe9243b4a901f8e28fa1b0be1b4",
+    "mtime": 1798630714.588956,
+    "seen": 1798631226.219579,
+    "ast_hash": "ff5ce65c1b8de96ac3c681a8fd7bc1f2",
     "semantic_hash": ""
   },
   "src/components/EditGoalModal.tsx": {
-    "mtime": 1790596260.2137234,
-    "seen": 1798533411.250753,
-    "ast_hash": "ada065aac6adec1e34ac069334163249",
-    "semantic_hash": "ada065aac6adec1e34ac069334163249"
+    "mtime": 1798630602.7365942,
+    "seen": 1798631226.2195807,
+    "ast_hash": "4ffe600317a4304c4d8a72ec6ce79f46",
+    "semantic_hash": ""
   },
   "src/components/GoalCard.tsx": {
-    "mtime": 1798535412.7424695,
-    "seen": 1798540545.9657316,
-    "ast_hash": "c0c5f2b26ffe7cbb99e081e09cfcf8ed",
+    "mtime": 1798630714.588956,
+    "seen": 1798631226.2195823,
+    "ast_hash": "9da6370967276eb5035b5eb122ad1f1c",
     "semantic_hash": ""
   },
   "src/components/QuoteBanner.tsx": {
@@ -115,10 +115,10 @@
     "semantic_hash": ""
   },
   "src/components/TraditionSection.tsx": {
-    "mtime": 1790256300.4673226,
-    "seen": 1798533411.2512052,
-    "ast_hash": "24dd051ffdcc35a1b3bffba95187a099",
-    "semantic_hash": "24dd051ffdcc35a1b3bffba95187a099"
+    "mtime": 1798631151.0022545,
+    "seen": 1798631226.2195904,
+    "ast_hash": "9f0db59535d2f87cd6c8d0fc351b8834",
+    "semantic_hash": ""
   },
   "src/hooks/useGoals.ts": {
     "mtime": 1790602672.1030715,
@@ -133,9 +133,9 @@
     "semantic_hash": "4d842d01660d268deec31b2ff47abf84"
   },
   "src/index.css": {
-    "mtime": 1798537770.0342932,
-    "seen": 1798540545.965741,
-    "ast_hash": "2bc309e096fb73f2a34c295629914ce8",
+    "mtime": 1798631151.0022545,
+    "seen": 1798631226.219595,
+    "ast_hash": "2afe790561d8182bc39d2a2c9d1f4308",
     "semantic_hash": ""
   },
   "src/lib/confetti.ts": {
@@ -169,10 +169,10 @@
     "semantic_hash": "787e5a07efeb2bf6209d5937195f2f68"
   },
   "src/types.ts": {
-    "mtime": 1790595714.162076,
-    "seen": 1798533411.2523024,
-    "ast_hash": "69336be4379ceb96d655609d77e02385",
-    "semantic_hash": "69336be4379ceb96d655609d77e02385"
+    "mtime": 1798630714.588956,
+    "seen": 1798631226.219611,
+    "ast_hash": "c1cdb0f6968d68ad9bef9ba725b3ed6a",
+    "semantic_hash": ""
   },
   "tsconfig.app.json": {
     "mtime": 1790254390.5586176,
@@ -241,9 +241,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1790260174.4058795,
-    "seen": 1798540545.9657683,
-    "ast_hash": "17903773abd098cef5bc8b40d0165b6c",
+    "mtime": 1798630714.588956,
+    "seen": 1798631226.219622,
+    "ast_hash": "19bc3563fdadff11240dd77f0c8fee22",
     "semantic_hash": ""
   },
   "daruma.jpg": {
@@ -253,9 +253,9 @@
     "semantic_hash": ""
   },
   "public/daruma.svg": {
-    "mtime": 1798625365.0953355,
-    "seen": 1798625389.8315377,
-    "ast_hash": "422076d028794a72333b32521de6d21b",
+    "mtime": 1798630964.4764943,
+    "seen": 1798631226.2196305,
+    "ast_hash": "f11fef9a570cd98ff104fbe2edf717dd",
     "semantic_hash": ""
   },
   "public/daruma/ai/eyes-0.png": {
@@ -367,15 +367,15 @@
     "semantic_hash": ""
   },
   "public/favicon.png": {
-    "mtime": 1790260174.081378,
-    "seen": 1798540545.9657943,
-    "ast_hash": "b936c62f6d01fe02a8d1cabb0193c1e3",
+    "mtime": 1798631049.5927022,
+    "seen": 1798631226.2196634,
+    "ast_hash": "c65073ff8abd201066d586a772c7748a",
     "semantic_hash": ""
   },
   "public/favicon.svg": {
-    "mtime": 1790254390.539973,
-    "seen": 1798540545.9657955,
-    "ast_hash": "7e840862161341271697daa99a40d76b",
+    "mtime": 1798631058.8597312,
+    "seen": 1798631226.2196648,
+    "ast_hash": "4908e5703580df4d6d9e7e0cca6d87f6",
     "semantic_hash": ""
   },
   "public/icons.svg": {
@@ -415,21 +415,21 @@
     "semantic_hash": ""
   },
   "src-tauri/icons/128x128.png": {
-    "mtime": 1790262146.556458,
-    "seen": 1798540545.9658039,
-    "ast_hash": "fa08bab019a494b2faa1b7dfa8302e6e",
+    "mtime": 1798631049.3898413,
+    "seen": 1798631226.2197008,
+    "ast_hash": "240e3bda0d6b7329cb83118aa73c1b51",
     "semantic_hash": ""
   },
   "src-tauri/icons/128x128@2x.png": {
-    "mtime": 1790262146.5852528,
-    "seen": 1798540545.965805,
-    "ast_hash": "5e543acc128364feebf25758430b73e3",
+    "mtime": 1798631049.4236012,
+    "seen": 1798631226.2197022,
+    "ast_hash": "26fd058cae4ab45467c513fe34eb4cdc",
     "semantic_hash": ""
   },
   "src-tauri/icons/32x32.png": {
-    "mtime": 1790262146.5395937,
-    "seen": 1798540545.9658065,
-    "ast_hash": "a14c040a9b53d9d66a650241302b97d9",
+    "mtime": 1798631049.3634424,
+    "seen": 1798631226.219704,
+    "ast_hash": "db715d98686e3da096d4a5ea4c446454",
     "semantic_hash": ""
   },
   "src-tauri/icons/64x64.png": {
@@ -589,9 +589,9 @@
     "semantic_hash": ""
   },
   "src-tauri/icons/icon.png": {
-    "mtime": 1790262146.6610687,
-    "seen": 1798540545.96584,
-    "ast_hash": "db7ee8d904a132788aad01e5d8baee28",
+    "mtime": 1798631049.4917376,
+    "seen": 1798631226.219747,
+    "ast_hash": "898e66657d8ba91bb7c1aba3c8277be1",
     "semantic_hash": ""
   },
   "src-tauri/icons/ios/AppIcon-20x20@1x.png": {
@@ -724,6 +724,228 @@
     "mtime": 1798622856.3471277,
     "seen": 1798625389.8315454,
     "ast_hash": "7899a3c39b9a26af5e33d6b2ddcc1ac9",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/build.gradle.kts": {
+    "mtime": 1798537641.6614623,
+    "seen": 1798631226.2195435,
+    "ast_hash": "cefa57896fd6521cab823497ea135ea0",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/java/com/amona/daruma/MainActivity.kt": {
+    "mtime": 1798630494.0821483,
+    "seen": 1798631226.219546,
+    "ast_hash": "4d2e89b823eccc79c3527589df8b9fac",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/java/com/amona/daruma/widget/DarumaWidgetProvider.kt": {
+    "mtime": 1798630460.9246821,
+    "seen": 1798631226.2195477,
+    "ast_hash": "501bc74d4c6494f16775bb0e37cd8a8c",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/java/com/amona/daruma/widget/DarumaWidgetRenderer.kt": {
+    "mtime": 1798631056.7613397,
+    "seen": 1798631226.219549,
+    "ast_hash": "85a3549ec25173466d9fdc14d4bf1da0",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/build.gradle.kts": {
+    "mtime": 1798537592.4053552,
+    "seen": 1798631226.2195501,
+    "ast_hash": "bd0440a07217318b135f5576d14ace56",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/buildSrc/build.gradle.kts": {
+    "mtime": 1798537592.4256651,
+    "seen": 1798631226.2195516,
+    "ast_hash": "9c17ea266a107b3931ae7df553f74f7b",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/buildSrc/src/main/java/com/amona/daruma/kotlin/BuildTask.kt": {
+    "mtime": 1798537592.4256651,
+    "seen": 1798631226.2195528,
+    "ast_hash": "8eac5aeccda8db8a8d123df7511c5125",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/buildSrc/src/main/java/com/amona/daruma/kotlin/RustPlugin.kt": {
+    "mtime": 1798537592.4256651,
+    "seen": 1798631226.2195542,
+    "ast_hash": "2d9a9586b818a725cbf09dcc81f442ad",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/gradlew": {
+    "mtime": 1798537592.4053552,
+    "seen": 1798631226.2195556,
+    "ast_hash": "c6ea21dea2d500b277296894708cf792",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/settings.gradle": {
+    "mtime": 1798537592.4053552,
+    "seen": 1798631226.219557,
+    "ast_hash": "a0504aba9a4ae9ef19a4e617fb97ff25",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/schemas/acl-manifests.json": {
+    "mtime": 1790596069.2065094,
+    "seen": 1798631226.2195582,
+    "ast_hash": "b3dd4f6e82b9791401b81632b163344a",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/schemas/android-schema.json": {
+    "mtime": 1798538019.1904893,
+    "seen": 1798631226.2195594,
+    "ast_hash": "ae23996fa7120e6f07ee92f8137bfd42",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/schemas/capabilities.json": {
+    "mtime": 1790596069.224858,
+    "seen": 1798631226.2195606,
+    "ast_hash": "084fbc179758b0a7238275e8ab5083c1",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/schemas/desktop-schema.json": {
+    "mtime": 1790596069.2123759,
+    "seen": 1798631226.219562,
+    "ast_hash": "ae23996fa7120e6f07ee92f8137bfd42",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/schemas/mobile-schema.json": {
+    "mtime": 1798538019.1904893,
+    "seen": 1798631226.2195632,
+    "ast_hash": "ae23996fa7120e6f07ee92f8137bfd42",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/schemas/windows-schema.json": {
+    "mtime": 1790596069.2123759,
+    "seen": 1798631226.2195644,
+    "ast_hash": "ae23996fa7120e6f07ee92f8137bfd42",
+    "semantic_hash": ""
+  },
+  "src/components/SakuraPetals.tsx": {
+    "mtime": 1798630728.2735276,
+    "seen": 1798631226.2195852,
+    "ast_hash": "b50d815d5653d765c1bf9567649dfb98",
+    "semantic_hash": ""
+  },
+  "src/components/TempleDecor.tsx": {
+    "mtime": 1798630728.2735276,
+    "seen": 1798631226.2195888,
+    "ast_hash": "70258c0ff46b7aa6a75a9b6564eb6a5a",
+    "semantic_hash": ""
+  },
+  "Daruma japon\u00e9s rojo de la fortuna.png": {
+    "mtime": 1798629483.9889586,
+    "seen": 1798631226.2196243,
+    "ast_hash": "3c4ff5a28e964c65f6008a8fcc70f95b",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/drawable-nodpi/daruma_widget.png": {
+    "mtime": 1798631099.14277,
+    "seen": 1798631226.219676,
+    "ast_hash": "e5e2266c59d7fe3af23e463da233ebb4",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/drawable-nodpi/widget_daruma_medium_preview.png": {
+    "mtime": 1798631099.1945233,
+    "seen": 1798631226.2196777,
+    "ast_hash": "bb01c83bf4a822ed302c99f415356e3f",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/drawable-nodpi/widget_daruma_small_preview.png": {
+    "mtime": 1798631099.164167,
+    "seen": 1798631226.2196789,
+    "ast_hash": "a5fd55c03a8ba8c40982b62896ce1f7f",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-hdpi/ic_launcher.png": {
+    "mtime": 1798631049.0702536,
+    "seen": 1798631226.2196805,
+    "ast_hash": "a412aafc962f021c16a5188428b86479",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png": {
+    "mtime": 1798631049.2575638,
+    "seen": 1798631226.2196817,
+    "ast_hash": "2e8e06525c88646ca08c348c2cdf6a05",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png": {
+    "mtime": 1798631049.0901754,
+    "seen": 1798631226.2196834,
+    "ast_hash": "3848f29d84ce895e439957a803e514dd",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-mdpi/ic_launcher.png": {
+    "mtime": 1798631049.0316021,
+    "seen": 1798631226.2196846,
+    "ast_hash": "1d0717888bae1a622c35896c8fcb265d",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png": {
+    "mtime": 1798631049.2399375,
+    "seen": 1798631226.2196858,
+    "ast_hash": "847ac8739304ed4da756b76f2a42d1e0",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png": {
+    "mtime": 1798631049.0494072,
+    "seen": 1798631226.2196875,
+    "ast_hash": "a68c20d48b28de6224fd4e3a2fc67e5f",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": {
+    "mtime": 1798631049.1089394,
+    "seen": 1798631226.2196887,
+    "ast_hash": "3a57453a3f3cf6cc8d02ff2dbaea5708",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png": {
+    "mtime": 1798631049.28196,
+    "seen": 1798631226.21969,
+    "ast_hash": "157a5d11e8793e04b191fa81b27b35d8",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png": {
+    "mtime": 1798631049.129175,
+    "seen": 1798631226.2196913,
+    "ast_hash": "0bffa52841dcbb2ffab62dec14a11aad",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": {
+    "mtime": 1798631049.1506035,
+    "seen": 1798631226.2196927,
+    "ast_hash": "3ea0676c297ac7d0db060a0d9747ec8f",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png": {
+    "mtime": 1798631049.309355,
+    "seen": 1798631226.2196941,
+    "ast_hash": "7a118a30e9d89853f849a805273e2460",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png": {
+    "mtime": 1798631049.1674855,
+    "seen": 1798631226.2196953,
+    "ast_hash": "de3d07a8245832cdecfb42b1088b61f9",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": {
+    "mtime": 1798631049.193411,
+    "seen": 1798631226.2196965,
+    "ast_hash": "2a87d23fa9df17fa66f413cd0fc851c2",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png": {
+    "mtime": 1798631049.3483064,
+    "seen": 1798631226.219698,
+    "ast_hash": "7ccf145c7e2a1681565a166767e3742d",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png": {
+    "mtime": 1798631049.2179022,
+    "seen": 1798631226.2196991,
+    "ast_hash": "efc570ee5d3e9224539585701bab61d9",
     "semantic_hash": ""
   },
   "package-lock.json": {
