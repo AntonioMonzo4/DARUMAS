@@ -67,9 +67,9 @@
     "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1798630738.974249,
-    "seen": 1798631226.219572,
-    "ast_hash": "a79d5412bacd6e6d5b59b2aa076ac52c",
+    "mtime": 1798632207.404423,
+    "seen": 1798633174.3555255,
+    "ast_hash": "f0358f054771d7b07a768ce44821c2f2",
     "semantic_hash": ""
   },
   "src/components/AddGoalForm.tsx": {
@@ -85,9 +85,9 @@
     "semantic_hash": "1592c0ea5f76c89d66fb20e0918abbaa"
   },
   "src/components/Daruma.tsx": {
-    "mtime": 1798630714.588956,
-    "seen": 1798631226.219579,
-    "ast_hash": "ff5ce65c1b8de96ac3c681a8fd7bc1f2",
+    "mtime": 1798633056.242506,
+    "seen": 1798633174.355533,
+    "ast_hash": "3c2694918f0026fbe858c7dc1284b7d2",
     "semantic_hash": ""
   },
   "src/components/EditGoalModal.tsx": {
@@ -133,9 +133,9 @@
     "semantic_hash": "4d842d01660d268deec31b2ff47abf84"
   },
   "src/index.css": {
-    "mtime": 1798631151.0022545,
-    "seen": 1798631226.219595,
-    "ast_hash": "2afe790561d8182bc39d2a2c9d1f4308",
+    "mtime": 1798632230.1218758,
+    "seen": 1798633174.3555484,
+    "ast_hash": "cf633250e5bd55983bb433ca914ff9c5",
     "semantic_hash": ""
   },
   "src/lib/confetti.ts": {
@@ -151,10 +151,10 @@
     "semantic_hash": "c3c99e3dc4073b650fdc673024e3d5c8"
   },
   "src/lib/share.ts": {
-    "mtime": 1790595734.0515568,
-    "seen": 1798533411.2518008,
-    "ast_hash": "82fec8901d4126844543d4b7f939e4b0",
-    "semantic_hash": "82fec8901d4126844543d4b7f939e4b0"
+    "mtime": 1798632119.9348655,
+    "seen": 1798633174.355553,
+    "ast_hash": "0b299174273be0ad172a4f8818754650",
+    "semantic_hash": ""
   },
   "src/lib/storage.ts": {
     "mtime": 1790595715.7255404,
@@ -199,9 +199,9 @@
     "semantic_hash": "5d54447744c19ccd28638a5c668d15ea"
   },
   "src/components/BottomNav.tsx": {
-    "mtime": 1798535517.815698,
-    "seen": 1798540545.9657247,
-    "ast_hash": "4a9651ee9e99730fe76aaa535632781c",
+    "mtime": 1798632173.9919765,
+    "seen": 1798633174.3555293,
+    "ast_hash": "79ba9a974fe2accd6019803ba7e6f93a",
     "semantic_hash": ""
   },
   "src/screens/HomeScreen.tsx": {
@@ -211,9 +211,9 @@
     "semantic_hash": ""
   },
   "src/screens/SettingsScreen.tsx": {
-    "mtime": 1798537713.053731,
-    "seen": 1798540545.9657516,
-    "ast_hash": "2ab3aecb4c8682192ee8b76eaee13ea2",
+    "mtime": 1798632199.122508,
+    "seen": 1798633174.3555624,
+    "ast_hash": "573106f6fb2ad531f0ec87fe91d26712",
     "semantic_hash": ""
   },
   "src/screens/TraditionScreen.tsx": {
@@ -946,6 +946,18 @@
     "mtime": 1798631049.2179022,
     "seen": 1798631226.2196991,
     "ast_hash": "efc570ee5d3e9224539585701bab61d9",
+    "semantic_hash": ""
+  },
+  "src/lib/theme.ts": {
+    "mtime": 1798632182.482988,
+    "seen": 1798633174.3555567,
+    "ast_hash": "d4f39612bf5c32e802a94946629fa282",
+    "semantic_hash": ""
+  },
+  "src/screens/AchievementsScreen.tsx": {
+    "mtime": 1798632134.4224873,
+    "seen": 1798633174.3555596,
+    "ast_hash": "a5ddaa96c8f2ca1d7eaf30039fec74b4",
     "semantic_hash": ""
   },
   "package-lock.json": {
