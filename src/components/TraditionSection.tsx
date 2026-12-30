@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { DARUMA_COLORS } from '../types'
+import { DARUMA_COLORS, KANJI_MEANINGS } from '../types'
 import Daruma from './Daruma'
 
 const STEPS = [
@@ -73,7 +73,6 @@ export function TraditionSection() {
         >
           <span className="tradition-ja">「色」</span> Significado de cada color
         </motion.h2>
-
         <div className="color-grid">
           {Object.entries(DARUMA_COLORS).map(([key, pal], i) => (
             <motion.article
@@ -90,6 +89,43 @@ export function TraditionSection() {
               <div className="color-card-text">
                 <h3>{pal.label}</h3>
                 <p>{pal.meaning}</p>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+
+      <div className="kanji-meanings">
+        <motion.h2
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.5 }}
+        >
+          <span className="tradition-ja">「漢字」</span> Significado de los kanji
+        </motion.h2>
+
+        <p className="tradition-lead">
+          El kanji que lleva tu daruma es la <strong>intención</strong> de tu meta. Estos son todos los
+          significados: elige el que mejor hable de tu promesa.
+        </p>
+
+        <div className="kanji-grid">
+          {Object.entries(KANJI_MEANINGS).map(([k, m], i) => (
+            <motion.article
+              key={k}
+              className="kanji-card"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.4, delay: (i % 4) * 0.06 }}
+            >
+              <span className="kanji-card-glyph">{k}</span>
+              <div className="kanji-card-text">
+                <h3>
+                  {m.short} <em>{m.reading}</em>
+                </h3>
+                <p>{m.meaning}</p>
               </div>
             </motion.article>
           ))}
