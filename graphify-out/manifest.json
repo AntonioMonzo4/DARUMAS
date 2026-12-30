@@ -85,9 +85,9 @@
     "semantic_hash": "1592c0ea5f76c89d66fb20e0918abbaa"
   },
   "src/components/Daruma.tsx": {
-    "mtime": 1798549606.4808633,
-    "seen": 1798549780.4735062,
-    "ast_hash": "d2d9f97e2e43ed47af7bf520a56fe822",
+    "mtime": 1798624958.6948187,
+    "seen": 1798625389.831412,
+    "ast_hash": "7293afe9243b4a901f8e28fa1b0be1b4",
     "semantic_hash": ""
   },
   "src/components/EditGoalModal.tsx": {
@@ -235,21 +235,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1790261073.6932611,
-    "seen": 1798540545.9657645,
-    "ast_hash": "38c25721f1c75a2fddc58614b1207a68",
-    "semantic_hash": ""
-  },
-  "dev-log.txt": {
-    "mtime": 1790602820.0490036,
-    "seen": 1798540545.965766,
-    "ast_hash": "943082f4464ac2d3646d31bf8b14abdf",
-    "semantic_hash": ""
-  },
-  "dev-log2.txt": {
-    "mtime": 1790604885.617021,
-    "seen": 1798540545.9657671,
-    "ast_hash": "306a0e635053b2a12c3d8fb5e7166c42",
+    "mtime": 1798555991.125595,
+    "seen": 1798625389.831515,
+    "ast_hash": "bf8af8fd1af814f5c76484d83dd0495e",
     "semantic_hash": ""
   },
   "index.html": {
@@ -265,9 +253,9 @@
     "semantic_hash": ""
   },
   "public/daruma.svg": {
-    "mtime": 1790257030.8708117,
-    "seen": 1798540545.9657714,
-    "ast_hash": "965fdfc026b9ba04dc2817a3f218deab",
+    "mtime": 1798625365.0953355,
+    "seen": 1798625389.8315377,
+    "ast_hash": "422076d028794a72333b32521de6d21b",
     "semantic_hash": ""
   },
   "public/daruma/ai/eyes-0.png": {
@@ -714,112 +702,28 @@
     "ast_hash": "81fa83d68b80a013325e23a9439baf83",
     "semantic_hash": ""
   },
-  "previews/daruma-check.html": {
-    "mtime": 1798549616.2525284,
-    "seen": 1798549780.4736125,
-    "ast_hash": "c02d3400ed7fd6360e047e21b3f2ce55",
-    "semantic_hash": ""
-  },
-  "previews/app-home.png": {
-    "mtime": 1798542686.8067288,
-    "seen": 1798542706.3551836,
-    "ast_hash": "2032a1ce8f7dcac4108f810dbd11903b",
-    "semantic_hash": ""
-  },
-  "previews/app-tradition.png": {
-    "mtime": 1798542699.6337345,
-    "seen": 1798542706.3551867,
-    "ast_hash": "dc819d7596aaed57796b16957b8088ec",
-    "semantic_hash": ""
-  },
-  "previews/daruma-check.png": {
-    "mtime": 1798542501.0082092,
-    "seen": 1798542706.355189,
-    "ast_hash": "254b6e264e09f73511e6c2814dc3b2d3",
-    "semantic_hash": ""
-  },
-  "previews/daruma-check2.png": {
-    "mtime": 1798542583.3686543,
-    "seen": 1798542706.3551915,
-    "ast_hash": "ed6471d5be4c2ae972e04934852dde8a",
-    "semantic_hash": ""
-  },
-  "previews/app-390.png": {
-    "mtime": 1798542785.4729316,
-    "seen": 1798549780.4736183,
-    "ast_hash": "4dc6ead9924d1a0a9f2603cdae721e9f",
-    "semantic_hash": ""
-  },
-  "previews/app-480.png": {
-    "mtime": 1798542790.6049488,
-    "seen": 1798549780.4736207,
-    "ast_hash": "cee29f585d9f0c75c1bf68c0a39f9c03",
-    "semantic_hash": ""
-  },
-  "previews/app-v2-home.png": {
-    "mtime": 1798549666.1131432,
-    "seen": 1798549780.4736288,
-    "ast_hash": "affaaf45b377616c8243cadc2c44a693",
-    "semantic_hash": ""
-  },
-  "previews/app-v2-tradition.png": {
-    "mtime": 1798549675.557183,
-    "seen": 1798549780.473631,
-    "ast_hash": "6147dab9990219d99247d53026fa3d72",
-    "semantic_hash": ""
-  },
-  "previews/app-v2-zoom.png": {
-    "mtime": 1798549734.415288,
-    "seen": 1798549780.4736333,
-    "ast_hash": "a2ea6ae956e99a2d53e3db2b69ea92b1",
-    "semantic_hash": ""
-  },
-  "previews/app-v2-zoom2.png": {
-    "mtime": 1798549747.8997624,
-    "seen": 1798549780.4736357,
-    "ast_hash": "317f42e570dd5d962896980040136cf0",
-    "semantic_hash": ""
-  },
-  "previews/daruma-check3.png": {
-    "mtime": 1798548927.2612672,
-    "seen": 1798549780.4736433,
-    "ast_hash": "7f9374050b6c34e9e16439155e4f1f8a",
-    "semantic_hash": ""
-  },
-  "previews/daruma-check4.png": {
-    "mtime": 1798549154.8153095,
-    "seen": 1798549780.473647,
-    "ast_hash": "8b2c20eb0d64f10c3c3f8aab1eba6dda",
-    "semantic_hash": ""
-  },
-  "previews/daruma-check5.png": {
-    "mtime": 1798549341.2894828,
-    "seen": 1798549780.4736493,
-    "ast_hash": "5906006b1b859d9e9df3b7e19fb7ff18",
-    "semantic_hash": ""
-  },
-  "previews/daruma-check6.png": {
-    "mtime": 1798549554.1890407,
-    "seen": 1798549780.4736507,
-    "ast_hash": "ee8ee444b72c8d8473c5544fbd61bf04",
-    "semantic_hash": ""
-  },
-  "previews/daruma-check7.png": {
-    "mtime": 1798549618.352313,
-    "seen": 1798549780.4736524,
-    "ast_hash": "40b4c93be5cbc05e80c920f37b8b4ea9",
-    "semantic_hash": ""
-  },
-  "previews/tradition-full.png": {
-    "mtime": 1798542828.1287346,
-    "seen": 1798549780.4736543,
-    "ast_hash": "c2f04014ed42c8d4453df932e3962072",
-    "semantic_hash": ""
-  },
   "public/WhatsApp Image 2026-12-29 at 13.41.07.jpeg": {
     "mtime": 1798548072.8595052,
     "seen": 1798549780.4736557,
     "ast_hash": "305962d16a690f1127ac94b9dd507bf8",
+    "semantic_hash": ""
+  },
+  "docs/screenshot.png": {
+    "mtime": 1798549747.8997624,
+    "seen": 1798625389.8315287,
+    "ast_hash": "317f42e570dd5d962896980040136cf0",
+    "semantic_hash": ""
+  },
+  "public/daruma1.jpeg": {
+    "mtime": 1798622822.2795057,
+    "seen": 1798625389.8315415,
+    "ast_hash": "4e94775b2e1956dfe1fb17ba86dc9a9c",
+    "semantic_hash": ""
+  },
+  "public/daruma2.jpeg": {
+    "mtime": 1798622856.3471277,
+    "seen": 1798625389.8315454,
+    "ast_hash": "7899a3c39b9a26af5e33d6b2ddcc1ac9",
     "semantic_hash": ""
   },
   "package-lock.json": {
