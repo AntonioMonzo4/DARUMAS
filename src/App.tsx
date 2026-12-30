@@ -7,6 +7,8 @@ import SettingsScreen from './screens/SettingsScreen'
 import BottomNav from './components/BottomNav'
 import { Confetti } from './components/Confetti'
 import Daruma from './components/Daruma'
+import SakuraPetals from './components/SakuraPetals'
+import { Lantern, ToriiGate } from './components/TempleDecor'
 
 function Header() {
   const { sound, toggleSound } = useApp()
@@ -25,6 +27,9 @@ function Header() {
       </NavLink>
 
       <div className="header-text">
+        <ToriiGate size={64} className="header-torii" />
+        <Lantern size={30} className="header-lantern left" />
+        <Lantern size={30} className="header-lantern right" />
         <h1>
           DARUMA<span className="header-ja">目標記録</span>
         </h1>
@@ -84,12 +89,11 @@ function Shell() {
   const { confetti } = useApp()
   return (
     <div className="app">
-      <div className="bg-glow" aria-hidden="true" />
-      <div className="bg-particles" aria-hidden="true">
-        {Array.from({ length: 14 }).map((_, i) => (
-          <span key={i} style={{ '--i': i } as React.CSSProperties} />
-        ))}
+      <div className="bg-temple" aria-hidden="true">
+        <span className="bg-sun" />
+        <span className="bg-waves" />
       </div>
+      <SakuraPetals />
 
       <Confetti pieces={confetti} />
       <Toast />

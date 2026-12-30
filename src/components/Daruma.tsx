@@ -14,59 +14,73 @@ interface DarumaProps {
 const VB_W = 240
 const VB_H = 252
 
-/** Flat (mingei) inks: solid fills only, no gradients. */
+/** Inks for the temple-daruma look (based on the user's reference art). */
 const INK = '#171310'
-const FACE = '#fcf8ef'
-const WHITE = '#fffdf6'
-const TAN = '#dfa96e' // fur wisps, head highlight, feather barbs
-const GOLD = '#eab543' // belly kanji
-const RED = '#e2402c' // nose + mouth
+const FACE = '#f7ead2'
+const SHINE = '#fffdf6'
+const GOLD = '#eab543'
+const RED = '#e2402c'
+const PEACH = '#eec39a' // under-eye + brow shadows
 
-/** Round, flat-bodied daruma: wide silhouette, weighted base. */
+/** Round daruma silhouette, weighted base. */
 const BODY_PATH =
   'M120 24 C178 24 232 72 232 136 C232 196 184 244 120 244 C56 244 8 196 8 136 C8 72 62 24 120 24 Z'
 
-/** Big white face field. No outline: white meets the body color directly. */
+/** Glossy highlight streak on the top-left of the crown. */
+const GLOSS_PATH =
+  'M50 100 C54 64 82 40 120 34 C88 44 66 66 60 102 C57 110 48 108 50 100 Z'
+
+/** Big cream face field, framed by a thick gold border. */
 const FACE_PATH =
   'M120 36 C174 36 214 72 214 118 C214 160 182 192 120 192 C58 192 26 160 26 118 C26 72 66 36 120 36 Z'
 
-/** Tan fur wisp (vertical crescent leaf), placed radially along the base. */
-const WISP_PATH = 'M0 -24 C -14 -9 -14 9 0 24 C 9 8 9 -8 0 -24 Z'
+/** Fierce brows: thick inner end, pointed outer tip (shadow drawn behind). */
+const BROW_L =
+  'M110 54 C90 47 62 56 46 80 C40 87 39 97 46 95 C53 93 57 83 69 74 C82 63 99 63 111 70 C119 74 119 57 110 54 Z'
+const BROW_R =
+  'M130 54 C150 47 178 56 194 80 C200 87 201 97 194 95 C187 93 183 83 171 74 C158 63 141 63 129 70 C121 74 121 57 130 54 Z'
 
-/** Radial fan of six tan wisps around the bottom (gap in the middle for the kanji). */
-const WISPS = [
-  { x: 49, y: 177, rot: 60, s: 1 },
-  { x: 72, y: 202, rot: 36, s: 1.1 },
-  { x: 87, y: 211, rot: 24, s: 0.9 },
-  { x: 191, y: 177, rot: -60, s: 1 },
-  { x: 168, y: 202, rot: -36, s: 1.1 },
-  { x: 153, y: 211, rot: -24, s: 0.9 },
+/** Bold curled handlebar mustache, one stroke per side (gap at the center
+ * leaves the red nose and mouth visible). */
+const MUSTACHE_L =
+  'M102 150 C90 148 76 155 64 165 C50 176 35 170 35 155 C35 142 49 135 59 142 C68 148 65 161 54 160'
+const MUSTACHE_R =
+  'M138 150 C150 148 164 155 176 165 C190 176 205 170 205 155 C205 142 191 135 181 142 C172 148 175 161 186 160'
+
+/** Feathered flicks below the mustache curls. */
+const FLICK_L = 'M62 180 C55 187 45 189 39 184'
+const FLICK_R = 'M178 180 C185 187 195 189 201 184'
+
+/** Gold flame (tip up, bulging outward) flanking the belly kanji. */
+const FLAME_PATH = 'M0 32 C -13 16 -14 -8 -4 -30 C 3 -14 9 12 6 32 Z'
+
+const FLAMES = [
+  { x: 100, y: 227, rot: -4, s: 0.92 },
+  { x: 76, y: 214, rot: -14, s: 1.1 },
+  { x: 54, y: 202, rot: -28, s: 1.05 },
+  { x: 140, y: 227, rot: 4, s: 0.92 },
+  { x: 164, y: 214, rot: 14, s: 1.1 },
+  { x: 186, y: 202, rot: 28, s: 1.05 },
 ]
 
-/** Big black comma wings on the cheeks (classic daruma whiskers). */
-const WING_L =
-  'M44 110 C40 132 48 154 74 168 C82 172 89 164 81 159 C61 148 54 133 52 113 C51 105 45 103 44 110 Z'
-const WING_R =
-  'M196 110 C200 132 192 154 166 168 C158 172 151 164 159 159 C179 148 186 133 188 113 C189 105 195 103 196 110 Z'
-
-/** Thick black brows arcing over each eye, feathered at the inner end. */
-const BROW_L =
-  'M114 55 C90 53 62 66 46 88 C41 95 49 101 55 95 C68 77 88 66 112 65 C119 64 120 56 114 55 Z'
-const BROW_R =
-  'M126 55 C150 53 178 66 194 88 C199 95 191 101 185 95 C172 77 152 66 128 65 C121 64 120 56 126 55 Z'
-
 /** Viewer-facing eye centers. First painted eye = viewer's right (doll's left). */
-const EYE_L = { x: 86, y: 106 }
-const EYE_R = { x: 154, y: 106 }
+const EYE_L = { x: 86, y: 104 }
+const EYE_R = { x: 154, y: 104 }
 
 function Eye({ cx, cy, painted }: { cx: number; cy: number; painted: boolean }) {
   return (
     <g>
-      {/* Wide tan ring around the eye, like classic daruma */}
-      <circle cx={cx} cy={cy} r={33} fill={TAN} />
-      <circle cx={cx} cy={cy} r={23} fill={WHITE} stroke={INK} strokeWidth={3.5} />
+      {/* Under-eye crescent shadow, like classic daruma painting */}
+      <path
+        d={`M${cx - 16} ${cy + 26} Q${cx} ${cy + 37} ${cx + 16} ${cy + 26}`}
+        fill="none"
+        stroke={PEACH}
+        strokeWidth={5}
+        strokeLinecap="round"
+      />
       <AnimatePresence>
-        {painted && (
+        {painted ? (
+          /* Painted eye: big black pupil with two white shine dots */
           <motion.g
             key="pupil"
             style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
@@ -75,7 +89,26 @@ function Eye({ cx, cy, painted }: { cx: number; cy: number; painted: boolean }) 
             exit={{ scale: 0.3, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 260, damping: 17 }}
           >
-            <circle cx={cx} cy={cy} r={15} fill={INK} />
+            <circle cx={cx} cy={cy} r={25} fill={INK} />
+            <circle cx={cx - 8} cy={cy - 9} r={4.8} fill={SHINE} />
+            <circle cx={cx + 7} cy={cy + 7} r={2.6} fill={SHINE} />
+          </motion.g>
+        ) : (
+          /* Unpainted eye: empty circle waiting to be filled in */
+          <motion.g
+            key="empty"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <circle
+              cx={cx}
+              cy={cy}
+              r={25}
+              fill={FACE}
+              stroke={INK}
+              strokeWidth={3.5}
+            />
           </motion.g>
         )}
       </AnimatePresence>
@@ -153,6 +186,7 @@ export function Daruma({
 
   const height = Math.round(size * (VB_H / VB_W))
   const clipId = `clip${uid}`
+  const gradId = `grad${uid}`
 
   return (
     <div
@@ -171,107 +205,92 @@ export function Daruma({
           <clipPath id={clipId}>
             <path d={BODY_PATH} />
           </clipPath>
+          <linearGradient id={gradId} x1="0.15" y1="0" x2="0.85" y2="1">
+            <stop offset="0%" stopColor={pal.light} />
+            <stop offset="45%" stopColor={pal.body} />
+            <stop offset="100%" stopColor={pal.dark} />
+          </linearGradient>
         </defs>
 
-        {/* Body: flat folk-art fill, no gradient */}
-        <path d={BODY_PATH} fill={pal.body} />
+        {/* Body: soft vertical shading + dark outline, like painted temple daruma */}
+        <path
+          d={BODY_PATH}
+          fill={`url(#${gradId})`}
+          stroke={pal.dark}
+          strokeWidth={3.5}
+        />
 
-        {/* Flat shading, head highlight and fur wisps, all inside the silhouette */}
+        {/* Glossy crown highlight + flames, clipped to the silhouette */}
         <g clipPath={`url(#${clipId})`}>
-          <circle cx={-42} cy={152} r={122} fill={pal.dark} />
-          <ellipse
-            cx={74}
-            cy={47}
-            rx={32}
-            ry={15}
-            fill={TAN}
-            transform="rotate(-38 74 47)"
-          />
-          {WISPS.map((w, i) => (
+          <path d={GLOSS_PATH} fill="#ffffff" opacity={0.45} />
+          {FLAMES.map((f, i) => (
             <path
               key={i}
-              d={WISP_PATH}
-              fill={TAN}
-              transform={`translate(${w.x} ${w.y}) rotate(${w.rot}) scale(${w.s})`}
+              d={FLAME_PATH}
+              fill={GOLD}
+              transform={`translate(${f.x} ${f.y}) rotate(${f.rot}) scale(${f.s})`}
             />
           ))}
         </g>
 
-        {/* Big white face field (no outline: white meets the body color directly) */}
-        <path d={FACE_PATH} fill={FACE} />
+        {/* Cream face framed by a thick gold border */}
+        <path
+          d={FACE_PATH}
+          fill={FACE}
+          stroke={GOLD}
+          strokeWidth={10}
+        />
 
-        {/* Black comma wings on the cheeks, with tan feather barbs */}
-        <g>
-          <path d={WING_L} fill={INK} />
-          <path d={WING_R} fill={INK} />
-          <g stroke={TAN} strokeWidth={3} strokeLinecap="round">
-            <path d="M45 116 L51 121" />
-            <path d="M44 129 L52 135" />
-            <path d="M48 143 L56 149" />
-            <path d="M195 116 L189 121" />
-            <path d="M196 129 L188 135" />
-            <path d="M192 143 L184 149" />
-          </g>
-        </g>
-
-        {/* Thick feathered brows hugging the top of each eye */}
-        <g>
+        {/* Fierce brows, with a soft peach shadow underneath */}
+        <g stroke={INK} strokeWidth={2.5} strokeLinejoin="round">
+          <path d={BROW_L} fill={PEACH} stroke={PEACH} strokeWidth={2.5} transform="translate(0 4)" />
+          <path d={BROW_R} fill={PEACH} stroke={PEACH} strokeWidth={2.5} transform="translate(0 4)" />
           <path d={BROW_L} fill={INK} />
           <path d={BROW_R} fill={INK} />
-          <g stroke={TAN} strokeWidth={3} strokeLinecap="round">
-            <path d="M100 55 L101 63" />
-            <path d="M92 57 L93 65" />
-            <path d="M84 60 L85 68" />
-            <path d="M140 55 L139 63" />
-            <path d="M148 57 L147 65" />
-            <path d="M156 60 L155 68" />
-          </g>
         </g>
 
-        {/* Eyes: wide tan ring, white sclera, big black pupil when painted */}
+        {/* Eyes: empty circle or big black pupil with white shine dots */}
         <Eye cx={EYE_L.x} cy={EYE_L.y} painted={leftPainted} />
         <Eye cx={EYE_R.x} cy={EYE_R.y} painted={rightPainted} />
 
-        {/* Red nose: two humps right below the eyes */}
+        {/* Red nose arc between the eyes and the mustache */}
         <path
-          d="M102 150 Q111 138 120 148 Q129 138 138 150"
+          d="M110 144 Q120 137 130 144"
           fill="none"
           stroke={RED}
-          strokeWidth={6}
+          strokeWidth={5}
           strokeLinecap="round"
         />
 
-        {/* Wide red frowning mouth */}
+        {/* Bold red frowning mouth */}
         <path
-          d="M94 166 C107 158 133 158 146 166"
+          d="M102 169 C110 158 130 158 138 169"
           fill="none"
           stroke={RED}
-          strokeWidth={7}
+          strokeWidth={6.5}
           strokeLinecap="round"
         />
 
-        {/* Chin beard strokes, fanning out below the mouth */}
-        <g stroke={INK} strokeWidth={3} strokeLinecap="round">
-          <path d="M101 172 L95 181" />
-          <path d="M110 174 L106 183" />
-          <path d="M119 175 L117 184" />
-          <path d="M139 172 L145 181" />
-          <path d="M130 174 L134 183" />
-          <path d="M121 175 L123 184" />
+        {/* Big curled handlebar mustache with feathered flicks */}
+        <g fill="none" stroke={INK} strokeLinecap="round">
+          <path d={MUSTACHE_L} strokeWidth={15} />
+          <path d={MUSTACHE_R} strokeWidth={15} />
+          <path d={FLICK_L} strokeWidth={6} />
+          <path d={FLICK_R} strokeWidth={6} />
         </g>
 
-        {/* Belly kanji: flat gold with ink outline, framed by the fur wisps */}
+        {/* Belly kanji: flat gold with ink outline, flanked by gold flames */}
         <text
           x={120}
-          y={214}
+          y={212}
           textAnchor="middle"
           dominantBaseline="central"
-          fontFamily="'Zen Maru Gothic', 'Noto Serif JP', serif"
+          fontFamily="'Yuji Syuku', 'Zen Maru Gothic', 'Noto Serif JP', serif"
           fontWeight={700}
-          fontSize={36}
+          fontSize={42}
           fill={GOLD}
           stroke={INK}
-          strokeWidth={5}
+          strokeWidth={4}
           strokeLinejoin="round"
           paintOrder="stroke"
         >

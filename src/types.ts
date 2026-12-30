@@ -91,6 +91,98 @@ const LEGACY_KEYS: Record<string, string> = {
 
 export const KANJI_OPTIONS = ['続', '福', '願', '夢', '努', '縁', '勝', '学', '健']
 
+export interface KanjiMeaning {
+  /** Lectura del kanji como palabra (hiragana) */
+  reading: string
+  /** Significado corto para chips y etiquetas */
+  short: string
+  /** Significado completo */
+  meaning: string
+}
+
+export const KANJI_MEANINGS: Record<string, KanjiMeaning> = {
+  続: {
+    reading: 'つづく',
+    short: 'Constancia',
+    meaning: 'Continuar sin rendirse hasta cumplir la meta.',
+  },
+  福: {
+    reading: 'ふく',
+    short: 'Fortuna',
+    meaning: 'Buena suerte, prosperidad y felicidad.',
+  },
+  願: {
+    reading: 'ねがい',
+    short: 'Deseo',
+    meaning: 'Un deseo profundo que se pide con fe.',
+  },
+  夢: {
+    reading: 'ゆめ',
+    short: 'Sueño',
+    meaning: 'Un sueño o aspiración que persigues.',
+  },
+  努: {
+    reading: 'つとめる',
+    short: 'Esfuerzo',
+    meaning: 'Esfuerzo y dedicación diaria, paso a paso.',
+  },
+  縁: {
+    reading: 'えにし',
+    short: 'Vínculo',
+    meaning: 'Los lazos y conexiones que trae el destino.',
+  },
+  勝: {
+    reading: 'かつ',
+    short: 'Victoria',
+    meaning: 'Triunfo sobre el desafío y sobre uno mismo.',
+  },
+  学: {
+    reading: 'まなぶ',
+    short: 'Estudio',
+    meaning: 'Aprender y dominar nuevos conocimientos.',
+  },
+  健: {
+    reading: 'すこやか',
+    short: 'Salud',
+    meaning: 'Salud y vitalidad para recorrer el camino.',
+  },
+  書: {
+    reading: 'かく',
+    short: 'Escritura',
+    meaning: 'Estudiar y escribir con dedicación.',
+  },
+  集: {
+    reading: 'あつめる',
+    short: 'Reunir',
+    meaning: 'Reunir esfuerzos y recursos en una sola dirección.',
+  },
+  静: {
+    reading: 'しずか',
+    short: 'Calma',
+    meaning: 'Serenidad y tranquilidad interior.',
+  },
+  車: {
+    reading: 'くるま',
+    short: 'Avance',
+    meaning: 'El movimiento constante hacia la meta.',
+  },
+  前: {
+    reading: 'まえ',
+    short: 'Adelante',
+    meaning: 'El paso previo: mirar hacia lo que viene.',
+  },
+  断: {
+    reading: 'ことわる',
+    short: 'Decidir',
+    meaning: 'Dejar atrás lo que no suma, con determinación.',
+  },
+  完: {
+    reading: 'かん',
+    short: 'Completar',
+    meaning: 'Terminar hasta el último detalle.',
+  },
+}
+
 export function paletteOf(color: string): DarumaPalette {
   return (
     DARUMA_COLORS[color] ??

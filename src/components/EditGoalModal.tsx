@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { DARUMA_COLORS, KANJI_OPTIONS, type Goal } from '../types'
+import { DARUMA_COLORS, KANJI_MEANINGS, KANJI_OPTIONS, type Goal } from '../types'
 import Daruma from './Daruma'
 
 interface EditGoalModalProps {
@@ -103,8 +103,10 @@ function EditForm({
                   key={k}
                   className={`kanji-chip ${kanji === k ? 'on' : ''}`}
                   onClick={() => setKanji(k)}
+                  title={KANJI_MEANINGS[k]?.meaning}
                 >
-                  {k}
+                  <span className="kanji-glyph">{k}</span>
+                  <span className="kanji-mini">{KANJI_MEANINGS[k]?.short}</span>
                 </button>
               ))}
             </div>
@@ -148,6 +150,14 @@ function EditForm({
             kanji={kanji}
             size={170}
           />
+          <p className="preview-kanji">
+            <span className="preview-kanji-glyph">{kanji}</span>
+            <span>
+              <strong>{KANJI_MEANINGS[kanji]?.short}</strong>
+              <em>{KANJI_MEANINGS[kanji]?.reading}</em>
+            </span>
+            <span className="preview-kanji-meaning">{KANJI_MEANINGS[kanji]?.meaning}</span>
+          </p>
           <p className="preview-label">Vista previa</p>
         </div>
       </div>

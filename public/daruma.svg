@@ -1,80 +1,67 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 252">
-  <!-- Flat (mingei) daruma: round body, solid inks, no gradients -->
+  <!-- Temple-style daruma based on user's art: gold-framed face, curled
+       mustache, glossy body, gold flames flanking the belly kanji -->
   <defs>
     <clipPath id="bodyClip">
       <path d="M120 24 C178 24 232 72 232 136 C232 196 184 244 120 244 C56 244 8 196 8 136 C8 72 62 24 120 24 Z"/>
     </clipPath>
+    <linearGradient id="bodyGrad" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#f4553a"/>
+      <stop offset="45%" stop-color="#e23127"/>
+      <stop offset="100%" stop-color="#8f1210"/>
+    </linearGradient>
   </defs>
 
   <!-- Body -->
-  <path d="M120 24 C178 24 232 72 232 136 C232 196 184 244 120 244 C56 244 8 196 8 136 C8 72 62 24 120 24 Z" fill="#e23127"/>
+  <path d="M120 24 C178 24 232 72 232 136 C232 196 184 244 120 244 C56 244 8 196 8 136 C8 72 62 24 120 24 Z" fill="url(#bodyGrad)" stroke="#8f1210" stroke-width="3.5"/>
 
-  <!-- Flat shading, crown highlight and fur wisps -->
+  <!-- Glossy crown highlight + gold flames -->
   <g clip-path="url(#bodyClip)">
-    <circle cx="-42" cy="152" r="122" fill="#8f1210"/>
-    <ellipse cx="74" cy="47" rx="32" ry="15" fill="#dfa96e" transform="rotate(-38 74 47)"/>
-    <path d="M0 -24 C -14 -9 -14 9 0 24 C 9 8 9 -8 0 -24 Z" fill="#dfa96e" transform="translate(49 177) rotate(60)"/>
-    <path d="M0 -24 C -14 -9 -14 9 0 24 C 9 8 9 -8 0 -24 Z" fill="#dfa96e" transform="translate(72 202) rotate(36) scale(1.1)"/>
-    <path d="M0 -24 C -14 -9 -14 9 0 24 C 9 8 9 -8 0 -24 Z" fill="#dfa96e" transform="translate(87 211) rotate(24) scale(0.9)"/>
-    <path d="M0 -24 C -14 -9 -14 9 0 24 C 9 8 9 -8 0 -24 Z" fill="#dfa96e" transform="translate(191 177) rotate(-60)"/>
-    <path d="M0 -24 C -14 -9 -14 9 0 24 C 9 8 9 -8 0 -24 Z" fill="#dfa96e" transform="translate(168 202) rotate(-36) scale(1.1)"/>
-    <path d="M0 -24 C -14 -9 -14 9 0 24 C 9 8 9 -8 0 -24 Z" fill="#dfa96e" transform="translate(153 211) rotate(-24) scale(0.9)"/>
+    <path d="M50 100 C54 64 82 40 120 34 C88 44 66 66 60 102 C57 110 48 108 50 100 Z" fill="#ffffff" opacity="0.45"/>
+    <path d="M0 32 C -13 16 -14 -8 -4 -30 C 3 -14 9 12 6 32 Z" fill="#eab543" transform="translate(100 227) rotate(-4) scale(0.92)"/>
+    <path d="M0 32 C -13 16 -14 -8 -4 -30 C 3 -14 9 12 6 32 Z" fill="#eab543" transform="translate(76 214) rotate(-14) scale(1.1)"/>
+    <path d="M0 32 C -13 16 -14 -8 -4 -30 C 3 -14 9 12 6 32 Z" fill="#eab543" transform="translate(54 202) rotate(-28) scale(1.05)"/>
+    <path d="M0 32 C -13 16 -14 -8 -4 -30 C 3 -14 9 12 6 32 Z" fill="#eab543" transform="translate(140 227) rotate(4) scale(0.92)"/>
+    <path d="M0 32 C -13 16 -14 -8 -4 -30 C 3 -14 9 12 6 32 Z" fill="#eab543" transform="translate(164 214) rotate(14) scale(1.1)"/>
+    <path d="M0 32 C -13 16 -14 -8 -4 -30 C 3 -14 9 12 6 32 Z" fill="#eab543" transform="translate(186 202) rotate(28) scale(1.05)"/>
   </g>
 
-  <!-- White face field (no outline: white meets the body color directly) -->
-  <path d="M120 36 C174 36 214 72 214 118 C214 160 182 192 120 192 C58 192 26 160 26 118 C26 72 66 36 120 36 Z" fill="#fcf8ef"/>
+  <!-- Cream face framed by a thick gold border -->
+  <path d="M120 36 C174 36 214 72 214 118 C214 160 182 192 120 192 C58 192 26 160 26 118 C26 72 66 36 120 36 Z" fill="#f7ead2" stroke="#eab543" stroke-width="10"/>
 
-  <!-- Black comma wings on the cheeks, with tan feather barbs -->
-  <path d="M44 110 C40 132 48 154 74 168 C82 172 89 164 81 159 C61 148 54 133 52 113 C51 105 45 103 44 110 Z" fill="#171310"/>
-  <path d="M196 110 C200 132 192 154 166 168 C158 172 151 164 159 159 C179 148 186 133 188 113 C189 105 195 103 196 110 Z" fill="#171310"/>
-  <g stroke="#dfa96e" stroke-width="3" stroke-linecap="round">
-    <path d="M45 116 L51 121"/>
-    <path d="M44 129 L52 135"/>
-    <path d="M48 143 L56 149"/>
-    <path d="M195 116 L189 121"/>
-    <path d="M196 129 L188 135"/>
-    <path d="M192 143 L184 149"/>
+  <!-- Fierce brows with peach shadow -->
+  <g stroke-linejoin="round">
+    <path d="M110 54 C90 47 62 56 46 80 C40 87 39 97 46 95 C53 93 57 83 69 74 C82 63 99 63 111 70 C119 74 119 57 110 54 Z" fill="#eec39a" stroke="#eec39a" stroke-width="2.5" transform="translate(0 4)"/>
+    <path d="M130 54 C150 47 178 56 194 80 C200 87 201 97 194 95 C187 93 183 83 171 74 C158 63 141 63 129 70 C121 74 121 57 130 54 Z" fill="#eec39a" stroke="#eec39a" stroke-width="2.5" transform="translate(0 4)"/>
+    <path d="M110 54 C90 47 62 56 46 80 C40 87 39 97 46 95 C53 93 57 83 69 74 C82 63 99 63 111 70 C119 74 119 57 110 54 Z" fill="#171310" stroke="#171310" stroke-width="2.5"/>
+    <path d="M130 54 C150 47 178 56 194 80 C200 87 201 97 194 95 C187 93 183 83 171 74 C158 63 141 63 129 70 C121 74 121 57 130 54 Z" fill="#171310" stroke="#171310" stroke-width="2.5"/>
   </g>
 
-  <!-- Feathered brows -->
-  <path d="M114 55 C90 53 62 66 46 88 C41 95 49 101 55 95 C68 77 88 66 112 65 C119 64 120 56 114 55 Z" fill="#171310"/>
-  <path d="M126 55 C150 53 178 66 194 88 C199 95 191 101 185 95 C172 77 152 66 128 65 C121 64 120 56 126 55 Z" fill="#171310"/>
-  <g stroke="#dfa96e" stroke-width="3" stroke-linecap="round">
-    <path d="M100 55 L101 63"/>
-    <path d="M92 57 L93 65"/>
-    <path d="M84 60 L85 68"/>
-    <path d="M140 55 L139 63"/>
-    <path d="M148 57 L147 65"/>
-    <path d="M156 60 L155 68"/>
+  <!-- Painted eyes: big black pupils with white shine dots + under-eye shadow -->
+  <path d="M70 130 Q86 141 102 130" fill="none" stroke="#eec39a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M138 130 Q154 141 170 130" fill="none" stroke="#eec39a" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="86" cy="104" r="25" fill="#171310"/>
+  <circle cx="78" cy="95" r="4.8" fill="#fffdf6"/>
+  <circle cx="93" cy="111" r="2.6" fill="#fffdf6"/>
+  <circle cx="154" cy="104" r="25" fill="#171310"/>
+  <circle cx="146" cy="95" r="4.8" fill="#fffdf6"/>
+  <circle cx="161" cy="111" r="2.6" fill="#fffdf6"/>
+
+  <!-- Red nose + frowning mouth -->
+  <path d="M110 144 Q120 137 130 144" fill="none" stroke="#e2402c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M102 169 C110 158 130 158 138 169" fill="none" stroke="#e2402c" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Curled handlebar mustache with flicks -->
+  <g fill="none" stroke="#171310" stroke-linecap="round">
+    <path d="M102 150 C90 148 76 155 64 165 C50 176 35 170 35 155 C35 142 49 135 59 142 C68 148 65 161 54 160" stroke-width="15"/>
+    <path d="M138 150 C150 148 164 155 176 165 C190 176 205 170 205 155 C205 142 191 135 181 142 C172 148 175 161 186 160" stroke-width="15"/>
+    <path d="M62 180 C55 187 45 189 39 184" stroke-width="6"/>
+    <path d="M178 180 C185 187 195 189 201 184" stroke-width="6"/>
   </g>
 
-  <!-- Eyes: wide tan ring, white sclera, black pupils painted -->
-  <circle cx="86" cy="106" r="33" fill="#dfa96e"/>
-  <circle cx="86" cy="106" r="23" fill="#fffdf6" stroke="#171310" stroke-width="3.5"/>
-  <circle cx="86" cy="106" r="15" fill="#171310"/>
-  <circle cx="154" cy="106" r="33" fill="#dfa96e"/>
-  <circle cx="154" cy="106" r="23" fill="#fffdf6" stroke="#171310" stroke-width="3.5"/>
-  <circle cx="154" cy="106" r="15" fill="#171310"/>
-
-  <!-- Red nose: two humps -->
-  <path d="M102 150 Q111 138 120 148 Q129 138 138 150" fill="none" stroke="#e2402c" stroke-width="6" stroke-linecap="round"/>
-
-  <!-- Wide red frowning mouth -->
-  <path d="M94 166 C107 158 133 158 146 166" fill="none" stroke="#e2402c" stroke-width="7" stroke-linecap="round"/>
-
-  <!-- Chin beard strokes -->
-  <g stroke="#171310" stroke-width="3" stroke-linecap="round">
-    <path d="M101 172 L95 181"/>
-    <path d="M110 174 L106 183"/>
-    <path d="M119 175 L117 184"/>
-    <path d="M139 172 L145 181"/>
-    <path d="M130 174 L134 183"/>
-    <path d="M121 175 L123 184"/>
-  </g>
-
-  <!-- Belly kanji: flat gold with ink outline -->
-  <text x="120" y="214" text-anchor="middle" dominant-baseline="central"
-    font-family="'Zen Maru Gothic', 'Noto Serif JP', serif" font-weight="700"
-    font-size="36" fill="#eab543" stroke="#171310" stroke-width="5"
+  <!-- Belly kanji -->
+  <text x="120" y="212" text-anchor="middle" dominant-baseline="central"
+    font-family="'Yuji Syuku', 'Zen Maru Gothic', 'Noto Serif JP', serif" font-weight="400"
+    font-size="42" fill="#eab543" stroke="#171310" stroke-width="4"
     stroke-linejoin="round" paint-order="stroke">続</text>
 </svg>

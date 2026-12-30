@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
-import type { Goal } from '../types'
+import { KANJI_MEANINGS, type Goal } from '../types'
 import Daruma from './Daruma'
 import { SubtaskList } from './SubtaskList'
 import { playBrush } from '../lib/sfx'
@@ -143,6 +143,19 @@ export function GoalCard({
           >
             達成
           </motion.span>
+        )}
+
+        {KANJI_MEANINGS[goal.kanji] && (
+          <>
+            <p className="goal-kanji">
+              <span className="goal-kanji-glyph">{goal.kanji}</span>
+              <span className="goal-kanji-text">
+                <strong>{KANJI_MEANINGS[goal.kanji].short}</strong>
+                <em>{KANJI_MEANINGS[goal.kanji].reading}</em>
+              </span>
+            </p>
+            <p className="goal-kanji-meaning">{KANJI_MEANINGS[goal.kanji].meaning}</p>
+          </>
         )}
       </div>
 

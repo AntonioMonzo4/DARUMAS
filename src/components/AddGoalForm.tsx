@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { DARUMA_COLORS, KANJI_OPTIONS, type Goal } from '../types'
+import { DARUMA_COLORS, KANJI_MEANINGS, KANJI_OPTIONS, type Goal } from '../types'
 import Daruma from './Daruma'
 import { playBrush } from '../lib/sfx'
 
@@ -126,8 +126,10 @@ export function AddGoalForm({ onAdd }: AddGoalFormProps) {
                           key={k}
                           className={`kanji-chip ${kanji === k ? 'on' : ''}`}
                           onClick={() => setKanji(k)}
+                          title={KANJI_MEANINGS[k]?.meaning}
                         >
-                          {k}
+                          <span className="kanji-glyph">{k}</span>
+                          <span className="kanji-mini">{KANJI_MEANINGS[k]?.short}</span>
                         </button>
                       ))}
                     </div>
@@ -169,6 +171,14 @@ export function AddGoalForm({ onAdd }: AddGoalFormProps) {
                 transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
               >
                 <Daruma eyes={1} color={color} kanji={kanji} size={210} animatePaint />
+                <p className="preview-kanji">
+                  <span className="preview-kanji-glyph">{kanji}</span>
+                  <span>
+                    <strong>{KANJI_MEANINGS[kanji]?.short}</strong>
+                    <em>{KANJI_MEANINGS[kanji]?.reading}</em>
+                  </span>
+                  <span className="preview-kanji-meaning">{KANJI_MEANINGS[kanji]?.meaning}</span>
+                </p>
                 <p className="preview-label">Vista previa · 1er ojo</p>
               </motion.div>
             </div>
