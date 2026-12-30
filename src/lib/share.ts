@@ -1,5 +1,5 @@
 import type { Goal } from '../types'
-import { darumaSvgMarkup } from '../components/Daruma'
+import { colorKeyOf } from '../types'
 
 function slug(text: string) {
   return (
@@ -13,19 +13,12 @@ function slug(text: string) {
   )
 }
 
-/** Renders the current daruma design (SVG) into an image usable on canvas. */
-async function loadDarumaImage(eyes: 0 | 1 | 2, color: string, kanji: string): Promise<HTMLImageElement> {
-  const svg = darumaSvgMarkup({ eyes, color, kanji })
-  const blob = new Blob([svg], { type: 'image/svg+xml' })
-  const url = URL.createObjectURL(blob)
-  try {
-    const img = new Image()
-    img.src = url
-    await img.decode()
-    return img
-  } finally {
-    URL.revokeObjectURL(url)
-  }
+/** Loads the user's daruma image (exact art, per colour and eye state). */
+async function loadDarumaImage(eyes: 0 | 1 | 2, color: string): Promise<HTMLImageElement> {
+  const img = new Image()
+  img.src = `/daruma/${colorKeyOf(color)}/eyes-${eyes}.png`
+  await img.decode()
+  return img
 }
 
 /** Shares a canvas blob via Web Share API when available, else downloads it. */
@@ -59,12 +52,12 @@ async function shareOrDownload(canvas: HTMLCanvasElement, filename: string): Pro
 
 export async function shareDaruma(goal: Goal): Promise<void> {
   const eyes = goal.status === 'completed' ? 2 : 1
-  const img = await loadDarumaImage(eyes, goal.color, goal.kanji)
+  const img = await loadDarumaImage(eyes, goal.color)
 
   if (document.fonts?.ready) await document.fonts.ready
 
   const W = 512
-  const H = 534
+  const H = 512
   const FOOT = 132
   const canvas = document.createElement('canvas')
   canvas.width = W
@@ -82,30 +75,22 @@ export async function shareDaruma(goal: Goal): Promise<void> {
   x.fillStyle = grad
   x.fillRect(0, 0, W, H)
 
-  x.drawImage(img, 26, 8, W - 52, (W - 52) * 1.05)
-
-  x.textAlign = 'center'
-  x.textBaseline = 'middle'
-  x.font = '400 96px "Yuji Syuku", "Zen Maru Gothic", serif'
-  x.fillStyle = '#eeb13c'
-  x.strokeStyle = '#1a0c08'
-  x.lineWidth = 8
-  x.strokeText(goal.kanji, 256, 400)
-  x.fillText(goal.kanji, 256, 400)
+  // El daruma es la imagen original del usuario, tal cual
+  x.drawImage(img, 0, 0, W, H)
 
   x.fillStyle = '#e8d9bd'
   x.fillRect(0, H, W, FOOT)
   x.fillStyle = '#c8372a'
   x.fillRect(0, H, W, 3)
 
-  let title = goal.title
+  let title = `${goal.kanji} · ${goal.title}`
   x.font = '600 27px Outfit, sans-serif'
   x.textAlign = 'left'
   x.textBaseline = 'alphabetic'
   while (title.length > 4 && x.measureText(title).width > W - 56 - (goal.status === 'completed' ? 96 : 0)) {
     title = title.slice(0, -1)
   }
-  if (title !== goal.title) title = `${title.slice(0, -1)}…`
+  if (title !== `${goal.kanji} · ${goal.title}`) title = `${title.slice(0, -1)}…`
   x.fillStyle = '#34271d'
   x.fillText(title, 28, H + 52)
 
@@ -146,7 +131,7 @@ export async function shareYearSummary(goals: Goal[], year: number): Promise<voi
     .filter((g) => g.status === 'completed' && g.completedAt && new Date(g.completedAt).getFullYear() === year)
     .sort((a, b) => (a.completedAt ?? 0) - (b.completedAt ?? 0))
 
-  const img = await loadDarumaImage(2, 'shu', '達磨')
+  const img = await loadDarumaImage(2, 'shu')
   if (document.fonts?.ready) await document.fonts.ready
 
   const W = 900
