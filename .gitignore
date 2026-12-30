@@ -39,6 +39,9 @@ keystore.properties
 *.idsig
 *.aab
 
+# Artefactos versionados (se adjuntan a las Releases de GitHub)
+releases/
+
 # Local tooling / dev artifacts
 .opencode
 previews
