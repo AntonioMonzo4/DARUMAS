@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
+    android:gravity="center_horizontal"
     android:baselineAligned="false"
     android:background="@drawable/widget_washi_background"
     android:paddingLeft="8dp"
@@ -32,49 +32,22 @@
             android:layout_marginStart="4dp"
             android:text="@string/daruma_widget_heading"
             android:textColor="@color/daruma_vermilion"
-            android:textSize="11sp"
+            android:textSize="10sp"
             android:textStyle="bold"
             android:fontFamily="sans-serif"
-            android:letterSpacing="0.04"
+            android:letterSpacing="0.06"
             android:maxLines="1"
             android:ellipsize="end" />
     </LinearLayout>
 
-    <ImageView
-        android:id="@+id/daruma_image"
-        android:layout_width="64dp"
-        android:layout_height="46dp"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="2dp"
-        android:src="@drawable/daruma_widget"
-        android:scaleType="centerInside"
-        android:contentDescription="@string/daruma_widget_image_description" />
-
-    <TextView
-        android:id="@+id/goal_title"
+    <!-- Los darumas de la persona van pasando uno a uno -->
+    <ViewFlipper
+        android:id="@+id/daruma_flipper"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:gravity="center"
-        android:text="@string/daruma_empty_title"
-        android:textColor="@color/daruma_ink"
-        android:textSize="12sp"
-        android:textStyle="bold"
-        android:fontFamily="sans-serif"
-        android:maxLines="2"
-        android:ellipsize="end" />
-
-    <TextView
-        android:id="@+id/progress_text"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:gravity="center"
-        android:text="@string/daruma_empty_progress"
-        android:textColor="@color/daruma_vermilion"
-        android:textSize="11sp"
-        android:textStyle="bold"
-        android:fontFamily="sans-serif"
-        android:maxLines="1"
-        android:ellipsize="end" />
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:autoStart="true"
+        android:flipInterval="5000"
+        android:inAnimation="@android:anim/fade_in"
+        android:outAnimation="@android:anim/fade_out" />
 </LinearLayout>

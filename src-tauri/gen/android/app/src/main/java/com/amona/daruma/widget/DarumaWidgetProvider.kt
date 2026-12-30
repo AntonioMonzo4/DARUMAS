@@ -6,7 +6,9 @@ import android.content.Context
 import android.os.Bundle
 import com.amona.daruma.R
 
-/** Widget compacto: también sirve como base del widget mediano. */
+/**
+ * Widget pequeño 2×2: carrusel con los darumas de la persona, pasando uno a uno.
+ */
 open class DarumaWidgetProvider : AppWidgetProvider() {
   protected open val layoutId: Int
     get() = R.layout.widget_daruma_small
@@ -35,7 +37,7 @@ open class DarumaWidgetProvider : AppWidgetProvider() {
   }
 }
 
-/** Widget 4 × 2, con el mismo lector de metas y el mismo enlace a la app. */
+/** Widget mediano 4×2: mismo carrusel, con más información de cada meta. */
 class DarumaMediumWidgetProvider : DarumaWidgetProvider() {
   override val layoutId: Int
     get() = R.layout.widget_daruma_medium

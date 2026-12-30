@@ -2,14 +2,15 @@
     <string name="app_name">"DARUMA"</string>
     <string name="main_activity_title">"DARUMA"</string>
 
-    <string name="daruma_widget_small_name">DARUMA · Mi deseo</string>
+    <string name="daruma_widget_small_name">DARUMA · Mis darumas</string>
     <string name="daruma_widget_medium_name">DARUMA · Mis metas</string>
-    <string name="daruma_widget_small_description">Tu meta reciente, con su daruma y sus ojos de progreso.</string>
-    <string name="daruma_widget_medium_description">Tu deseo, sus subtareas y todas tus metas de un vistazo.</string>
+    <string name="daruma_widget_small_description">Tus darumas van pasando uno a uno con cada meta y su progreso.</string>
+    <string name="daruma_widget_medium_description">Tus darumas pasando uno a uno, con el kanji y el progreso de cada meta.</string>
     <string name="daruma_widget_image_description">Daruma rojo de la fortuna</string>
     <string name="daruma_widget_heading">DARUMA</string>
     <string name="daruma_completed_heading">DESEO CUMPLIDO</string>
     <string name="daruma_default_kanji">福</string>
+    <string name="daruma_kanji_label">Kanji · %1$s</string>
     <string name="daruma_empty_title">¡Crea tu primera meta!</string>
     <string name="daruma_empty_progress">Toca para comenzar</string>
     <string name="daruma_invalid_title">No pude leer tus metas</string>

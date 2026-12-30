@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/slide_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:baselineAligned="false">
+
+    <ImageView
+        android:id="@+id/daruma_image"
+        android:layout_width="62dp"
+        android:layout_height="62dp"
+        android:src="@drawable/daruma_shu_2"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/daruma_widget_image_description" />
+
+    <TextView
+        android:id="@+id/goal_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:gravity="center"
+        android:text="@string/daruma_empty_title"
+        android:textColor="@color/daruma_ink"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif"
+        android:maxLines="2"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/progress_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="1dp"
+        android:gravity="center"
+        android:text="@string/daruma_empty_progress"
+        android:textColor="@color/daruma_vermilion"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif"
+        android:maxLines="1"
+        android:ellipsize="end" />
+</LinearLayout>

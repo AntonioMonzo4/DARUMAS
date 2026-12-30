@@ -3,6 +3,16 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/),
 versionado según [SemVer](https://semver.org/lang/es/).
 
+## [0.3.0] — 2026-12-30
+
+### Corregido
+- **El widget no leía las metas**: la app guarda el archivo de datos en `dataDir` (getDataDir de Android) pero el widget buscaba en `filesDir`, por lo que nunca encontraba las metas. Ahora se leen de la ruta correcta, con rutas alternativas de seguridad.
+
+### Cambiado
+- **Widget con carrusel de darumas**: ahora los darumas de todas tus metas van pasando uno a uno cada 5 segundos ( ViewFlipper con fundido), cada uno con su color, sus ojos pintados, el título y el progreso de su meta. El pequeño 2×2 y el mediano 4×2 muestran el carrusel completo, y el mediano añade el kanji y la barra de progreso.
+- Se genera un drawable por cada daruma (6 colores × 3 estados de ojos) a partir de la imagen original del usuario.
+- Versión 0.3.0 en todos los archivos y en la APK (versionCode 3000).
+
 ## [0.2.0] — 2026-12-30
 
 ### Añadido

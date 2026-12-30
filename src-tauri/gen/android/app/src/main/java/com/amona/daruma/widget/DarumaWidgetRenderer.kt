@@ -18,16 +18,21 @@ import java.io.File
 import java.io.IOException
 import java.util.Locale
 
-/** Lectura local y renderizado compartidos por todos los tamaños del widget. */
+/**
+ * Lectura local y renderizado compartidos por todos los tamaños del widget.
+ *
+ * El widget muestra los darumas de la persona (uno por meta) pasando uno a uno
+ * en un ViewFlipper. Los datos se leen del archivo que guarda la app:
+ * en Android, Tauri resuelve app_data_dir() a context.dataDir (getDataDir),
+ * así que el archivo está en <dataDir>/daruma-goals.json. Se comprueban varias
+ * rutas candidatas por si acaso.
+ */
 internal object DarumaWidgetRenderer {
   private const val TAG = "DarumaWidget"
   private const val GOALS_FILE_NAME = "daruma-goals.json"
   private const val MAX_GOALS_FILE_BYTES = 2L * 1024 * 1024
   private const val OPEN_FROM_WIDGET_ACTION = "com.amona.daruma.OPEN_FROM_WIDGET"
-  private const val MEDIUM_MIN_WIDTH_DP = 220
-  private const val MEDIUM_MIN_HEIGHT_DP = 110
-  private const val SMALL_MIN_WIDTH_DP = 110
-  private const val COMPACT_SMALL_HEIGHT_DP = 132
+  private const val MAX_SLIDES = 8
   private const val DEFAULT_KANJI = "福"
   private val whitespace = Regex("\\s+")
 
@@ -59,21 +64,8 @@ internal object DarumaWidgetRenderer {
     val mediumIds = manager.getAppWidgetIds(ComponentName(context, DarumaMediumWidgetProvider::class.java))
     if (smallIds.isEmpty() && mediumIds.isEmpty()) return
 
-    // Broadcast explícito a nuestros proveedores, sin puentes con JavaScript.
-    broadcastWidgetUpdate(
-      context,
-      DarumaWidgetProvider::class.java,
-      smallIds,
-      manager,
-      R.layout.widget_daruma_small,
-    )
-    broadcastWidgetUpdate(
-      context,
-      DarumaMediumWidgetProvider::class.java,
-      mediumIds,
-      manager,
-      R.layout.widget_daruma_medium,
-    )
+    broadcastWidgetUpdate(context, DarumaWidgetProvider::class.java, smallIds, manager, R.layout.widget_daruma_small)
+    broadcastWidgetUpdate(context, DarumaMediumWidgetProvider::class.java, mediumIds, manager, R.layout.widget_daruma_medium)
   }
 
   private fun broadcastWidgetUpdate(
@@ -91,7 +83,6 @@ internal object DarumaWidgetRenderer {
     try {
       context.sendBroadcast(intent)
     } catch (error: RuntimeException) {
-      // En circunstancias excepcionales, el refresco directo evita quedarse sin actualizar.
       Log.w(TAG, "No se pudo emitir el broadcast; se actualizará el widget directamente", error)
       updateWidgets(context, manager, appWidgetIds, defaultLayoutId)
     }
@@ -104,110 +95,118 @@ internal object DarumaWidgetRenderer {
     defaultLayoutId: Int,
     snapshot: GoalsSnapshot,
   ) {
-    val layoutId = layoutForSize(manager, appWidgetId, defaultLayoutId)
-    val views = RemoteViews(context.packageName, layoutId)
-    val presentation = presentationFor(
-      context,
-      snapshot,
-      layoutId == R.layout.widget_daruma_medium,
-    )
+    val isMedium = defaultLayoutId == R.layout.widget_daruma_medium
+    val views = RemoteViews(context.packageName, defaultLayoutId)
+    val itemLayout = if (isMedium) R.layout.widget_daruma_medium_item else R.layout.widget_daruma_small_item
 
-    views.setTextViewText(R.id.widget_heading, presentation.heading)
-    views.setTextViewText(R.id.goal_title, presentation.title)
-    views.setTextViewText(R.id.progress_text, presentation.progress)
-    views.setContentDescription(
-      R.id.widget_root,
-      context.getString(R.string.daruma_widget_accessibility, presentation.title, presentation.progress),
-    )
-    views.setOnClickPendingIntent(R.id.widget_root, launchIntent(context, appWidgetId))
+    views.removeAllViews(R.id.daruma_flipper)
 
-    if (layoutId == R.layout.widget_daruma_medium) {
-      views.setTextViewText(R.id.daruma_kanji, presentation.kanji)
-      views.setTextViewText(R.id.goal_counts, countsText(context, snapshot))
-      views.setViewVisibility(
-        R.id.widget_progress_bar,
-        if (presentation.showProgress) View.VISIBLE else View.GONE,
-      )
-      views.setProgressBar(R.id.widget_progress_bar, 100, presentation.progressPercent, false)
+    val slides = slidesFor(context, snapshot)
+    slides.forEach { slide ->
+      views.addView(R.id.daruma_flipper, buildSlide(context, itemLayout, slide, isMedium))
     }
+
+    views.setTextViewText(R.id.widget_heading, context.getString(R.string.daruma_widget_heading))
+    if (isMedium) {
+      views.setTextViewText(R.id.goal_counts, countsText(context, snapshot))
+    }
+    views.setOnClickPendingIntent(R.id.widget_root, launchIntent(context, appWidgetId))
 
     try {
       manager.updateAppWidget(appWidgetId, views)
     } catch (error: IllegalArgumentException) {
-      // El launcher puede haber retirado el widget entre la lectura y esta actualización.
       Log.w(TAG, "El widget ya no está disponible", error)
     }
   }
 
-  private fun layoutForSize(manager: AppWidgetManager, appWidgetId: Int, defaultLayoutId: Int): Int {
-    val options = manager.getAppWidgetOptions(appWidgetId)
-    val isMedium = defaultLayoutId == R.layout.widget_daruma_medium
-    val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
-      .takeIf { it > 0 } ?: if (isMedium) 240 else SMALL_MIN_WIDTH_DP
-    val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)
-      .takeIf { it > 0 } ?: if (isMedium) MEDIUM_MIN_HEIGHT_DP else COMPACT_SMALL_HEIGHT_DP + 8
+  /** Una diapositiva por daruma (meta), en orden: activas primero, luego cumplidas. */
+  private fun slidesFor(context: Context, snapshot: GoalsSnapshot): List<Slide> {
+    if (snapshot.hasError) {
+      return listOf(
+        Slide(
+          title = context.getString(R.string.daruma_invalid_title),
+          detail = context.getString(R.string.daruma_invalid_progress),
+          kanji = DEFAULT_KANJI,
+          colorKey = "shu",
+          eyes = 2,
+          progressPercent = -1,
+        ),
+      )
+    }
 
-    // Los dos proveedores admiten redimensionado y nunca obligan a cortar el texto
-    // por debajo de sus dimensiones mínimas. El pequeño tiene una variante compacta.
-    return when {
-      width >= MEDIUM_MIN_WIDTH_DP && height >= MEDIUM_MIN_HEIGHT_DP -> R.layout.widget_daruma_medium
-      height < COMPACT_SMALL_HEIGHT_DP -> R.layout.widget_daruma_small_compact
-      else -> R.layout.widget_daruma_small
+    if (snapshot.goals.isEmpty()) {
+      return listOf(
+        Slide(
+          title = context.getString(R.string.daruma_empty_title),
+          detail = context.getString(R.string.daruma_empty_progress),
+          kanji = DEFAULT_KANJI,
+          colorKey = "shu",
+          eyes = 2,
+          progressPercent = -1,
+        ),
+      )
+    }
+
+    return snapshot.goals.take(MAX_SLIDES).map { goal ->
+      val detail = when {
+        goal.subtasksTotal > 0 -> context.resources.getQuantityString(
+          R.plurals.daruma_subtask_progress,
+          goal.subtasksTotal,
+          goal.subtasksDone,
+          goal.subtasksTotal,
+        )
+        goal.completed -> context.getString(R.string.daruma_eyes_completed)
+        else -> context.getString(R.string.daruma_eyes_active)
+      }
+      val percent = when {
+        goal.subtasksTotal > 0 -> goal.subtasksDone * 100 / goal.subtasksTotal
+        goal.completed -> 100
+        else -> 50
+      }.coerceIn(0, 100)
+      Slide(
+        title = goal.title,
+        detail = detail,
+        kanji = goal.kanji,
+        colorKey = goal.colorKey,
+        eyes = if (goal.completed) 2 else 1,
+        progressPercent = percent,
+      )
     }
   }
 
-  private fun presentationFor(
+  private fun buildSlide(
     context: Context,
-    snapshot: GoalsSnapshot,
+    itemLayout: Int,
+    slide: Slide,
     isMedium: Boolean,
-  ): WidgetPresentation {
-    if (snapshot.hasError) {
-      return WidgetPresentation(
-        title = context.getString(R.string.daruma_invalid_title),
-        progress = context.getString(R.string.daruma_invalid_progress),
-        heading = context.getString(R.string.daruma_widget_heading),
-        kanji = DEFAULT_KANJI,
-        showProgress = false,
-        progressPercent = 0,
-      )
+  ): RemoteViews {
+    val item = RemoteViews(context.packageName, itemLayout)
+    item.setImageViewResource(R.id.daruma_image, darumaRes(slide.colorKey, slide.eyes))
+    item.setTextViewText(R.id.goal_title, slide.title)
+    item.setTextViewText(R.id.progress_text, slide.detail)
+    if (isMedium) {
+      item.setTextViewText(R.id.kanji_text, context.getString(R.string.daruma_kanji_label, slide.kanji))
+      if (slide.progressPercent >= 0) {
+        item.setViewVisibility(R.id.widget_progress_bar, View.VISIBLE)
+        item.setProgressBar(R.id.widget_progress_bar, 100, slide.progressPercent, false)
+      } else {
+        item.setViewVisibility(R.id.widget_progress_bar, View.GONE)
+      }
     }
+    return item
+  }
 
-    val goal = snapshot.goal
-      ?: return WidgetPresentation(
-        title = context.getString(R.string.daruma_empty_title),
-        progress = context.getString(R.string.daruma_empty_progress),
-        heading = context.getString(R.string.daruma_widget_heading),
-        kanji = DEFAULT_KANJI,
-        showProgress = false,
-        progressPercent = 0,
-      )
-
-    val progress = when {
-      goal.subtasksTotal > 0 -> context.resources.getQuantityString(
-        R.plurals.daruma_subtask_progress,
-        goal.subtasksTotal,
-        goal.subtasksDone,
-        goal.subtasksTotal,
-      )
-      goal.completed -> context.getString(R.string.daruma_eyes_completed)
-      else -> context.getString(R.string.daruma_eyes_active)
+  /** Imagen del daruma según su color y sus ojos pintados. */
+  private fun darumaRes(colorKey: String, eyes: Int): Int {
+    val e = eyes.coerceIn(0, 2)
+    return when (colorKey) {
+      "kin" -> when (e) { 0 -> R.drawable.daruma_kin_0; 1 -> R.drawable.daruma_kin_1; else -> R.drawable.daruma_kin_2 }
+      "ai" -> when (e) { 0 -> R.drawable.daruma_ai_0; 1 -> R.drawable.daruma_ai_1; else -> R.drawable.daruma_ai_2 }
+      "matsu" -> when (e) { 0 -> R.drawable.daruma_matsu_0; 1 -> R.drawable.daruma_matsu_1; else -> R.drawable.daruma_matsu_2 }
+      "murasaki" -> when (e) { 0 -> R.drawable.daruma_murasaki_0; 1 -> R.drawable.daruma_murasaki_1; else -> R.drawable.daruma_murasaki_2 }
+      "kaki" -> when (e) { 0 -> R.drawable.daruma_kaki_0; 1 -> R.drawable.daruma_kaki_1; else -> R.drawable.daruma_kaki_2 }
+      else -> when (e) { 0 -> R.drawable.daruma_shu_0; 1 -> R.drawable.daruma_shu_1; else -> R.drawable.daruma_shu_2 }
     }
-    val percent = when {
-      goal.subtasksTotal > 0 -> goal.subtasksDone * 100 / goal.subtasksTotal
-      goal.completed -> 100
-      else -> 50 // Un ojo pintado al empezar un deseo; dos al cumplirlo.
-    }.coerceIn(0, 100)
-
-    return WidgetPresentation(
-      title = goal.title,
-      progress = progress,
-      heading = context.getString(
-        if (goal.completed && isMedium) R.string.daruma_completed_heading else R.string.daruma_widget_heading,
-      ),
-      kanji = goal.kanji,
-      showProgress = true,
-      progressPercent = percent,
-    )
   }
 
   private fun countsText(context: Context, snapshot: GoalsSnapshot): String {
@@ -240,9 +239,18 @@ internal object DarumaWidgetRenderer {
     )
   }
 
+  /** El archivo lo guarda Tauri en context.dataDir (getDataDir): probamos varias rutas. */
+  private fun goalsFileCandidates(context: Context): List<File> {
+    return listOf(
+      File(context.dataDir, GOALS_FILE_NAME),
+      File(context.filesDir, GOALS_FILE_NAME),
+      File(File(context.dataDir, context.packageName), GOALS_FILE_NAME),
+    )
+  }
+
   private fun readGoals(context: Context): GoalsSnapshot {
-    val file = File(context.filesDir, GOALS_FILE_NAME)
-    if (!file.isFile) return GoalsSnapshot.empty()
+    val file = goalsFileCandidates(context).firstOrNull { it.isFile }
+      ?: return GoalsSnapshot.empty()
 
     return try {
       if (file.length() > MAX_GOALS_FILE_BYTES) {
@@ -261,7 +269,6 @@ internal object DarumaWidgetRenderer {
       Log.w(TAG, "No hay acceso al archivo local de metas", error)
       GoalsSnapshot.invalid()
     } catch (error: RuntimeException) {
-      // org.json también puede rechazar valores de tipos inesperados.
       Log.w(TAG, "No se pudieron interpretar las metas locales", error)
       GoalsSnapshot.invalid()
     }
@@ -280,7 +287,7 @@ internal object DarumaWidgetRenderer {
     val goals = mutableListOf<GoalSummary>()
     for (index in 0 until array.length()) {
       val goal = array.optJSONObject(index) ?: continue
-      val title = goal.stringOrNull("title")?.trim()?.replace(whitespace, " ")?.limitCodePoints(160)
+      val title = goal.stringOrNull("title")?.trim()?.replace(whitespace, " ")?.limitCodePoints(80)
       if (title.isNullOrBlank()) continue
 
       val status = goal.stringOrNull("status")?.trim()?.lowercase(Locale.ROOT) ?: continue
@@ -303,11 +310,13 @@ internal object DarumaWidgetRenderer {
       }
       val kanji = goal.stringOrNull("kanji")?.trim()?.takeIf { it.isNotEmpty() }
         ?.limitCodePoints(2) ?: DEFAULT_KANJI
+      val colorKey = colorKeyOf(goal.stringOrNull("color"))
 
       goals.add(
         GoalSummary(
           title = title,
           kanji = kanji,
+          colorKey = colorKey,
           completed = status == "completed",
           createdAt = createdAt,
           subtasksDone = subtasksDone,
@@ -320,17 +329,29 @@ internal object DarumaWidgetRenderer {
 
     val activeGoals = goals.filter { !it.completed }
     val completedGoals = goals.filter { it.completed }
-    val activeGoal = activeGoals.maxByOrNull { it.createdAt ?: Long.MIN_VALUE }
-    val latestCompletedGoal = completedGoals.maxByOrNull { it.createdAt ?: Long.MIN_VALUE }
 
-    // Se prioriza la meta activa más reciente. Si todas están cumplidas, se muestra
-    // el último deseo cumplido en lugar de invitar erróneamente a crear la primera meta.
+    // Orden del carrusel: activas primero (más recientes antes), luego cumplidas.
+    val ordered = activeGoals.sortedByDescending { it.createdAt ?: 0L } +
+      completedGoals.sortedByDescending { it.createdAt ?: 0L }
+
     return GoalsSnapshot(
-      goal = activeGoal ?: latestCompletedGoal,
+      goals = ordered,
       activeCount = activeGoals.size,
       completedCount = completedGoals.size,
       hasError = false,
     )
+  }
+
+  private fun colorKeyOf(color: String?): String {
+    return when (color?.trim()?.lowercase(Locale.ROOT)) {
+      "shu", "red" -> "shu"
+      "kin", "gold" -> "kin"
+      "ai", "blue" -> "ai"
+      "matsu", "green" -> "matsu"
+      "murasaki", "purple" -> "murasaki"
+      "kaki", "pink" -> "kaki"
+      else -> "shu"
+    }
   }
 
   private fun JSONObject.stringOrNull(key: String): String? = opt(key) as? String
@@ -343,6 +364,7 @@ internal object DarumaWidgetRenderer {
   private data class GoalSummary(
     val title: String,
     val kanji: String,
+    val colorKey: String,
     val completed: Boolean,
     val createdAt: Long?,
     val subtasksDone: Int,
@@ -350,23 +372,23 @@ internal object DarumaWidgetRenderer {
   )
 
   private data class GoalsSnapshot(
-    val goal: GoalSummary?,
+    val goals: List<GoalSummary>,
     val activeCount: Int,
     val completedCount: Int,
     val hasError: Boolean,
   ) {
     companion object {
-      fun empty() = GoalsSnapshot(null, 0, 0, false)
-      fun invalid() = GoalsSnapshot(null, 0, 0, true)
+      fun empty() = GoalsSnapshot(emptyList(), 0, 0, false)
+      fun invalid() = GoalsSnapshot(emptyList(), 0, 0, true)
     }
   }
 
-  private data class WidgetPresentation(
+  private data class Slide(
     val title: String,
-    val progress: String,
-    val heading: String,
+    val detail: String,
     val kanji: String,
-    val showProgress: Boolean,
+    val colorKey: String,
+    val eyes: Int,
     val progressPercent: Int,
   )
 }
