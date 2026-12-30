@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useApp } from '../state/AppContext'
 import { isTauri } from '../lib/storage'
+import { applyTheme, getTheme, type Theme } from '../lib/theme'
 
 function Row({
   title,
@@ -24,6 +26,14 @@ function Row({
 
 export default function SettingsScreen() {
   const { sound, toggleSound, loadExamples, showToast, goals } = useApp()
+  const [theme, setTheme] = useState<Theme>(getTheme())
+
+  const toggleTheme = () => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark'
+    setTheme(next)
+    applyTheme(next)
+    showToast(next === 'dark' ? 'Modo oscuro activado' : 'Modo claro activado')
+  }
 
   const handleLoadExamples = () => {
     const n = loadExamples()
@@ -52,6 +62,21 @@ export default function SettingsScreen() {
             aria-checked={sound}
             aria-label="Activar sonidos"
             onClick={toggleSound}
+          >
+            <span className="switch-knob" />
+          </button>
+        </Row>
+
+        <Row
+          title="Modo oscuro"
+          desc="Templo de noche: papel oscuro con las mismas flores de sakura."
+        >
+          <button
+            className={`switch ${theme === 'dark' ? 'on' : ''}`}
+            role="switch"
+            aria-checked={theme === 'dark'}
+            aria-label="Activar modo oscuro"
+            onClick={toggleTheme}
           >
             <span className="switch-knob" />
           </button>

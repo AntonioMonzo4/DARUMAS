@@ -1931,3 +1931,372 @@ textarea {
   font-size: 0.82rem !important;
   opacity: 0.7;
 }
+
+/* ---------- Logros (metas cumplidas) ---------- */
+
+.logros {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.logros-title {
+  margin: 0;
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  font-weight: 700;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.logros-year {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.logros-year-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.logros-year-head h3 {
+  margin: 0;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.logros-count {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.logros-empty-year {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.logros-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 14px;
+}
+
+.logro-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid rgba(185, 138, 46, 0.45);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.logro-info {
+  min-width: 0;
+}
+
+.logro-info h4 {
+  margin: 0 0 4px;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.02rem;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.logro-date {
+  margin: 0;
+  color: var(--gold-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.logro-kanji {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.logro-kanji span {
+  font-family: 'Yuji Syuku', serif;
+  color: var(--vermillion);
+  font-size: 1.05rem;
+  margin-right: 4px;
+}
+
+.logro-seal {
+  font-family: 'Yuji Syuku', serif;
+  color: #fff;
+  background: linear-gradient(135deg, var(--vermillion-soft), var(--vermillion-deep));
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 8px;
+  padding: 6px 5px;
+  font-size: 0.95rem;
+  line-height: 1.1;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.18em;
+  transform: rotate(3deg);
+  box-shadow: var(--shadow-soft);
+}
+
+@media (max-width: 760px) {
+  .logros-year-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .logros-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   MODO OSCURO · templo de noche (mismas flores, papel oscuro)
+   ============================================================ */
+
+:root[data-theme='dark'] {
+  --bg: #17110d;
+  --bg-2: #201812;
+  --card: rgba(46, 35, 28, 0.88);
+  --card-solid: #2a211a;
+  --line: rgba(244, 227, 193, 0.16);
+  --text: #f4e3c1;
+  --muted: #b7a48a;
+  --vermillion: #e2452f;
+  --vermillion-soft: #ff6a4d;
+  --vermillion-deep: #a81d10;
+  --gold: #d9a83c;
+  --gold-soft: #ffe9a8;
+  --gold-text: #e8c46a;
+  --green: #6fa57e;
+  --danger: #ff8f98;
+  --shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
+  --shadow-soft: 0 8px 22px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+[data-theme='dark'] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1000px 520px at 86% -10%, rgba(226, 69, 47, 0.16), transparent 60%),
+    radial-gradient(820px 500px at -8% 10%, rgba(217, 168, 60, 0.1), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(244, 227, 193, 0.02) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(90deg, rgba(244, 227, 193, 0.018) 0 2px, transparent 2px 5px);
+}
+
+[data-theme='dark'] .bg-sun {
+  background: radial-gradient(circle, rgba(226, 69, 47, 0.22), rgba(226, 69, 47, 0.08) 60%, transparent 72%);
+}
+
+[data-theme='dark'] .bg-waves {
+  opacity: 0.35;
+  background-image:
+    radial-gradient(circle at 50% 100%, transparent 0 34px, rgba(244, 227, 193, 0.1) 34px 37px, transparent 37px),
+    radial-gradient(circle at 50% 100%, transparent 0 34px, rgba(244, 227, 193, 0.1) 34px 37px, transparent 37px);
+}
+
+[data-theme='dark'] .sakura-petal {
+  background: linear-gradient(135deg, #f8c8d4, var(--sakura) 55%, var(--sakura-deep));
+}
+
+[data-theme='dark'] .header-text h1::after {
+  color: #fff8ec;
+}
+
+[data-theme='dark'] .quote-banner {
+  border-color: rgba(217, 168, 60, 0.4);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 40%),
+    linear-gradient(180deg, #3a2c20, #2c2018);
+}
+
+[data-theme='dark'] .quote-ja {
+  color: var(--gold-soft);
+}
+
+[data-theme='dark'] .quote-es {
+  color: var(--text);
+}
+
+[data-theme='dark'] .stat,
+[data-theme='dark'] .stat-bar-wrap,
+[data-theme='dark'] .stat-chart-wrap,
+[data-theme='dark'] .add-form,
+[data-theme='dark'] .goal-card,
+[data-theme='dark'] .step-card,
+[data-theme='dark'] .color-card,
+[data-theme='dark'] .kanji-card,
+[data-theme='dark'] .settings-card,
+[data-theme='dark'] .settings-about,
+[data-theme='dark'] .logro-card {
+  background: var(--card);
+}
+
+[data-theme='dark'] .stat-num {
+  color: var(--text);
+}
+
+[data-theme='dark'] .stat-num.gold {
+  color: var(--gold-text);
+}
+
+[data-theme='dark'] .btn-ghost {
+  background: rgba(244, 227, 193, 0.06);
+  color: var(--muted);
+}
+
+[data-theme='dark'] .btn-ghost:hover {
+  background: rgba(244, 227, 193, 0.12);
+  color: var(--text);
+  border-color: rgba(244, 227, 193, 0.35);
+}
+
+[data-theme='dark'] .btn-add {
+  background: rgba(226, 69, 47, 0.1);
+  color: var(--text);
+}
+
+[data-theme='dark'] .btn-add:hover {
+  background: rgba(226, 69, 47, 0.18);
+}
+
+[data-theme='dark'] .btn-danger {
+  color: #ffb4ba;
+}
+
+[data-theme='dark'] .field input,
+[data-theme='dark'] .field textarea,
+[data-theme='dark'] .subtask-add input {
+  background: rgba(20, 15, 12, 0.6);
+  color: var(--text);
+}
+
+[data-theme='dark'] .subtasks {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+[data-theme='dark'] .subtasks-bar,
+[data-theme='dark'] .stat-bar,
+[data-theme='dark'] .month-bar,
+[data-theme='dark'] .switch {
+  background: rgba(244, 227, 193, 0.12);
+}
+
+[data-theme='dark'] .kanji-chip,
+[data-theme='dark'] .filter-btn {
+  background: rgba(20, 15, 12, 0.5);
+}
+
+[data-theme='dark'] .kanji-chip.on {
+  background: rgba(226, 69, 47, 0.18);
+  color: var(--gold-soft);
+  border-color: var(--gold);
+}
+
+[data-theme='dark'] .filter-btn.on {
+  color: #fff8ec;
+}
+
+[data-theme='dark'] .bottom-nav {
+  background: rgba(32, 24, 18, 0.94);
+}
+
+[data-theme='dark'] .chip {
+  background: rgba(244, 227, 193, 0.07);
+}
+
+[data-theme='dark'] .chip.near {
+  color: #ffd9a0;
+}
+
+[data-theme='dark'] .chip.soon {
+  color: #ffc46b;
+}
+
+[data-theme='dark'] .chip.overdue {
+  color: #ff9aa3;
+}
+
+[data-theme='dark'] .status-pill.active {
+  color: var(--vermillion-soft);
+}
+
+[data-theme='dark'] .status-pill.ok {
+  color: var(--gold-soft);
+}
+
+[data-theme='dark'] .empty {
+  background: rgba(46, 35, 28, 0.5);
+}
+
+[data-theme='dark'] .empty h3 {
+  color: var(--text);
+}
+
+[data-theme='dark'] .tradition-note {
+  background: rgba(217, 168, 60, 0.1);
+}
+
+[data-theme='dark'] .step-num {
+  background: rgba(226, 69, 47, 0.16);
+  color: var(--vermillion-soft);
+}
+
+[data-theme='dark'] .setting-badge {
+  color: var(--gold-soft);
+}
+
+[data-theme='dark'] .kanji-card-glyph,
+[data-theme='dark'] .goal-kanji-glyph,
+[data-theme='dark'] .preview-kanji-glyph,
+[data-theme='dark'] .logro-kanji span,
+[data-theme='dark'] .preview-kanji-glyph {
+  color: var(--gold-soft);
+}
+
+[data-theme='dark'] .goal-card.is-completed {
+  background:
+    linear-gradient(135deg, rgba(217, 168, 60, 0.1), transparent 55%),
+    var(--card);
+}
+
+[data-theme='dark'] .toast {
+  background: linear-gradient(135deg, #3a2c20, #241a13);
+}
+
+[data-theme='dark'] .logro-card {
+  border-color: rgba(217, 168, 60, 0.4);
+}
+
+[data-theme='dark'] .logro-date {
+  color: var(--gold-text);
+}
+
+[data-theme='dark'] .modal-card {
+  background: var(--card-solid);
+}
+
+[data-theme='dark'] .subtask-check {
+  border-color: var(--line);
+}
+
+[data-theme='dark'] .subtask-item.done .subtask-check {
+  color: #1a100c;
+}

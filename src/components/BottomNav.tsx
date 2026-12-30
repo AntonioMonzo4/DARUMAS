@@ -32,6 +32,22 @@ const TABS = [
     ),
   },
   {
+    to: '/logros',
+    label: 'Logros',
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="9" r="5.2" stroke="currentColor" strokeWidth="1.8" />
+        <path
+          d="M8.8 13.5L7.4 21l4.6-2.6L16.6 21l-1.4-7.5"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    ),
+  },
+  {
     to: '/settings',
     label: 'Ajustes',
     icon: (

@@ -1,9 +1,11 @@
 import { HashRouter, Navigate, NavLink, Route, Routes } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { AppProvider, useApp } from './state/AppContext'
+import { initTheme } from './lib/theme'
 import HomeScreen from './screens/HomeScreen'
 import TraditionScreen from './screens/TraditionScreen'
 import SettingsScreen from './screens/SettingsScreen'
+import AchievementsScreen from './screens/AchievementsScreen'
 import BottomNav from './components/BottomNav'
 import { Confetti } from './components/Confetti'
 import Daruma from './components/Daruma'
@@ -103,6 +105,7 @@ function Shell() {
         <Routes>
           <Route path="/" element={<HomeScreen />} />
           <Route path="/tradition" element={<TraditionScreen />} />
+          <Route path="/logros" element={<AchievementsScreen />} />
           <Route path="/settings" element={<SettingsScreen />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
@@ -114,6 +117,7 @@ function Shell() {
 }
 
 export default function App() {
+  initTheme()
   return (
     <AppProvider>
       <HashRouter>
