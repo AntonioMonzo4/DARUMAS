@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { useApp } from '../state/AppContext'
 import { isTauri } from '../lib/storage'
 import { applyTheme, getTheme, type Theme } from '../lib/theme'
+import { APP_VERSION } from '../version'
 
 function Row({
   title,
@@ -112,7 +113,7 @@ export default function SettingsScreen() {
           Al fijar una meta se pinta un ojo; al cumplirla, el otro. El lema es{' '}
           <em>七転八起</em>: «cuelga siete veces, levántate ocho».
         </p>
-        <p className="settings-version">Versión 0.1.0</p>
+        <p className="settings-version">Versión {APP_VERSION}</p>
       </section>
     </div>
   )
