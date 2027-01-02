@@ -39,7 +39,13 @@ keystore.properties
 *.idsig
 *.aab
 
-# Artefactos versionados (se adjuntan a las Releases de GitHub)
+# Artefactos versionados: SÍ se suben al repo (apk/ y escritorio/)
+!apk/
+!apk/*.apk
+!escritorio/
+!escritorio/*.exe
+
+# Artefactos temporales de build (se adjuntan a las Releases de GitHub)
 releases/
 
 # Local tooling / dev artifacts
